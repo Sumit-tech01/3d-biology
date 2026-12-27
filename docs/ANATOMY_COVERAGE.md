@@ -24,3 +24,5 @@ There is no independent whole female scan, complete appendage microanatomy, pedi
 ## Cross-scale additions
 
 Two microscopy specimen records supply 16 mouse kidney planes and one grayscale human cell field. These are independent scientific datasets. The 28 mapped permanent tooth surfaces reuse existing skeletal rows. The BioScale route connects representations for study. It has no matched renal cell or molecule. No new unique human structure count is claimed.
+
+The [CSV inventory](atlas-inventory.csv) contains one line per renderable record or assembly. Source names and geometry counts are reported separately from educational topics. Article URLs may refer to a broader subject. Assembly membership is expressed using stable keys. Source attribution is at dataset level, with unresolved exceptions in ASSET_LICENSES. Run node pipeline/coverage.mjs to compare the inventory with the atlas, or use --write to regenerate after reviewed changes.

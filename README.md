@@ -41,3 +41,17 @@ See [credits and licenses](public/credits.txt) before reusing or distributing an
 ## Dissection studio
 
 Open the scissors in the dock for six camera presets, resolution, lighting, opacity and sections. Select an individual mesh to hide it. Restore hidden parts from the same panel. Open edges are surface clips. Internal tissue is unknown. Use Notebook to save, export or delete up to 20 scenes with short notes on this device. Keep patient information out.
+
+## Learning labs
+
+- Open Regions to browse a body area. Sources shows the local reference, license limits and review state. View coverage separates assemblies from mesh records.
+- In Labs, choose BioScale to link a human kidney to a separate mouse tissue example and a generic cell diagram. Choose Microscope for the mouse kidney stack and a human cell field. Zoom and drag, or use the arrow keys with the field focused. Adjust optical plane, wavelengths and display gain.
+- In Dental, choose a two-digit FDI number. The existing surface model opens in the 3D workspace. Choose Study guide or Open tooth guide for the corresponding atlas entry.
+
+[Desktop](docs/screenshots/desktop.png) · [Tablet](docs/screenshots/tablet.png) · [Mobile](docs/screenshots/mobile.png) · [Section](docs/screenshots/section.png) · [Microscope](docs/screenshots/microscope.png) · [Dental](docs/screenshots/dental.png)
+
+See the [audit](docs/REPOSITORY_AUDIT.md), [scientific coverage](docs/ANATOMY_COVERAGE.md), [record inventory](docs/atlas-inventory.csv), [verification](docs/TEST_REPORT.md) and [roadmap](docs/ROADMAP.md).
+
+## Local preview edition
+
+Run `npm run standalone` to embed all data, viewer code, typography and credits in Anatomia-Workspace.html. Run `npm run test:offline` to rebuild and exercise this edition with no secondary network resources. The HTML is about 80 MiB. Prefer serving the ordinary site for incremental downloads and lower memory use. Storage availability for downloaded files varies by browser. External video, articles and portfolio links still require network access.

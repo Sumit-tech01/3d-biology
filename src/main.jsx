@@ -176,7 +176,11 @@ function App({ groups }) {
     setSaved(next);
     try {
       localStorage.setItem('anatomia-saved', JSON.stringify(next));
-    } catch {}
+    } catch {
+      alert(
+        'This change will last until reload because browser storage is unavailable.',
+      );
+    }
   }
   const separate = (n) => standalone(n) || standalone(system);
   function overlay(n) {
@@ -634,6 +638,7 @@ function App({ groups }) {
       {modal && (
         <Dialogs
           key={modal.s ?? modal}
+          clearSaved={setSaved}
           {...{ modal, groups, go, saved, show }}
           close={() => show(null)}
         />

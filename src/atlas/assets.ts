@@ -1,3 +1,6 @@
+declare global {
+  var anatomiaFiles: Record<string, string> | undefined;
+}
 import manifest from './manifest.json';
 const files: Record<
   string,
@@ -6,9 +9,17 @@ const files: Record<
 export async function checkedAsset(path: string, base: string) {
   if (!Object.hasOwn(files, path)) throw Error('Unknown asset');
   const spec = files[path];
-  const response = await fetch(base + 'data/' + path, { cache: 'no-cache' });
-  if (!response.ok) throw Error('Unavailable asset');
-  const data = await response.arrayBuffer();
+  let data: ArrayBuffer;
+  if (import.meta.env.MODE === 'standalone' && globalThis.anatomiaFiles) {
+    const bytes = atob(globalThis.anatomiaFiles[path]);
+    const buffer = new Uint8Array(bytes.length);
+    for (let i = 0; i < bytes.length; i++) buffer[i] = bytes.charCodeAt(i);
+    data = buffer.buffer;
+  } else {
+    const response = await fetch(base + 'data/' + path, { cache: 'no-cache' });
+    if (!response.ok) throw Error('Unavailable asset');
+    data = await response.arrayBuffer();
+  }
   if (data.byteLength !== spec.bytes) throw Error('Invalid asset length');
   if (!globalThis.crypto?.subtle)
     throw Error('Asset verification requires HTTPS or localhost');

@@ -56,6 +56,16 @@ try {
   await a11y();
   await click('Saved');
   assert.equal(await page.locator('dialog .list button').count(), 2);
+  const bookmarks = await page
+    .getByText('Export bookmarks')
+    .getAttribute('href');
+  assert.equal(
+    JSON.parse(decodeURIComponent(bookmarks.split(',')[1])).length,
+    2,
+  );
+  page.once('dialog', (dialog) => dialog.accept());
+  await click('Clear bookmarks');
+  await page.getByText('No bookmarks yet').waitFor();
   await page.keyboard.press('Escape');
   await click('Regions');
   await page

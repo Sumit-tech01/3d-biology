@@ -222,3 +222,15 @@ main:not(.left) .datasetBadge {
     scroll-behavior: auto !important;
   }
 }
+.savedActions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  color: var(--blue);
+  font-weight: 550;
+}
+.savedActions > * {
+  min-height: 36px;
+}

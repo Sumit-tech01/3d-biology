@@ -15,3 +15,9 @@ Changed package.json, README, src/{main,Viewer,models,software}, src/studio/{sce
 ## Phases 5–7 · learning labs slice
 
 Changed src/main.jsx, src/labs/{Labs,Microscope,specimens,labs.css}, src/atlas/manifest.json, pipeline/microscopy.py, public/credits.txt, 17 compressed public/data specimen planes, package.json, tests/{labs,specimens}.mjs and scientific, feature, coverage, performance, test and progress reports. Labs → BioScale → Left kidney → Mouse kidney slide connects the separate references. Dental → FDI 11 isolates the upper right central incisor surface. The new browser tests passed on desktop and mobile. Next steps include static delivery checks, then verified human tissues, registered geometry, molecular records and specialist review. The remainder of the roadmap is open.
+
+## Delivery hardening slice
+
+Implemented local bookmark export and clearing, a static content policy, a checkable model inventory and a standalone HTML edition. Updated .gitignore, README, package.json, vite.config.js, src/{main,Dialogs,workspace.css,atlas/assets}, pipeline/{standalone,coverage}.mjs, tests/{links,offline,workspace}.mjs, docs/{ANATOMY_COVERAGE,DEPLOYMENT,PERFORMANCE_REPORT,PROGRESS,SECURITY,TEST_REPORT}, docs/atlas-inventory.csv and eight screenshots. npm test and npm run test:offline passed. The standalone app was tested after one localhost document request. Direct file opening is blocked on the managed computer. See TEST_REPORT for the workflow matrix.
+
+Phase 0 and the first scientific foundation are in place. Later phases remain partial. The next priority is exact source-to-surface attribution, followed by independently licensed and reviewed sex-specific, integumentary and histological coverage. Other gates include real-device profiling, measurement calibration, curriculum authority and clinical sign-off. See ROADMAP. No live deployment was requested for this replacement milestone.

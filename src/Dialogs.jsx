@@ -138,12 +138,19 @@ function Credits() {
   return (
     <section className="text">
       <p>
-        Designed and built for interactive study. Figures are simplified, with
-        artistic colors, selective cutaways and approximate proportions. This is
-        an educational atlas, not a diagnostic tool.
+        Built by Sumit Jagtap. Figures are simplified, with artistic colors,
+        selective cutaways and approximate proportions. This is an educational
+        atlas, not a diagnostic tool.
       </p>
+      <p>Founder and creator · Sumit Suresh Jagtap Patil</p>
       <h3>Geometry and definitions</h3>
-      <Out href={import.meta.env.BASE_URL + 'credits.txt'}>
+      <Out
+        href={
+          import.meta.env.MODE === 'standalone'
+            ? globalThis.anatomiaCredits
+            : import.meta.env.BASE_URL + 'credits.txt'
+        }
+      >
         Full attributions and reuse terms
       </Out>
       <Out href="https://github.com/Z-Anatomy/Models-of-human-anatomy">
@@ -167,7 +174,15 @@ function Credits() {
     </section>
   );
 }
-export default function Dialogs({ modal, close, groups, go, saved, show }) {
+export default function Dialogs({
+  modal,
+  close,
+  groups,
+  go,
+  saved,
+  show,
+  clearSaved,
+}) {
   const [q, filter] = useState('');
   if (modal.s != null)
     return (
@@ -283,6 +298,33 @@ export default function Dialogs({ modal, close, groups, go, saved, show }) {
             </button>
           </div>
         ))}
+      {modal === 'Saved' && saved.length > 0 && (
+        <div className="savedActions">
+          <a
+            href={
+              'data:application/json;charset=utf-8,' +
+              encodeURIComponent(JSON.stringify(saved, null, 2))
+            }
+            download="anatomia-bookmarks.json"
+          >
+            Export bookmarks
+          </a>
+          <button
+            onClick={() => {
+              if (confirm('Remove all bookmarks in this browser?')) {
+                try {
+                  localStorage.removeItem('anatomia-saved');
+                  clearSaved([]);
+                } catch {
+                  alert('Browser storage is unavailable.');
+                }
+              }
+            }}
+          >
+            Clear bookmarks
+          </button>
+        </div>
+      )}
       {modal === 'Coverage' && (
         <section className="coverage">
           <p>
@@ -327,6 +369,11 @@ export default function Dialogs({ modal, close, groups, go, saved, show }) {
             anatomy uses one base. No independent pediatric, fetal or whole
             female reference is included.
           </p>
+          <p>
+            Labs include 28 tooth surfaces from the skeletal index and two
+            independent microscopy specimens. The 16-plane kidney scan is from a
+            mouse. The human cell field is a separate grayscale sample.
+          </p>
           <button onClick={() => show('Credits')}>Sources and rights</button>
         </section>
       )}
@@ -345,6 +392,13 @@ export default function Dialogs({ modal, close, groups, go, saved, show }) {
             Click a label or a surface to read its guide. Use Isolate to see the
             part from every side. Open Structures or press / to find hidden
             parts. Use the eye beside another system to overlay it.
+          </p>
+          <h3>Studying across scales</h3>
+          <p>
+            Open Labs to compare human anatomy with mouse kidney tissue, inspect
+            human cells in mitosis or select a permanent tooth. Choose the
+            scissors for camera presets and sections. Notebook stores views and
+            notes in this browser.
           </p>
           <h3>Male and female views</h3>
           <p>
