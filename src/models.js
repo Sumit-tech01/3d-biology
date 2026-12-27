@@ -2,7 +2,7 @@ import * as T from 'three';
 import assemblies from './assemblies.json';
 const cache = new Map();
 async function read(path) {
-  const res = await fetch('/data/' + path);
+  const res = await fetch(import.meta.env.BASE_URL + 'data/' + path);
   if (!res.ok) throw Error('Unavailable asset ' + path);
   return res;
 }

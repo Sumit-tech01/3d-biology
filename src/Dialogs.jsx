@@ -141,7 +141,7 @@ function Credits() {
         an educational atlas, not a diagnostic tool.
       </p>
       <h3>Geometry and definitions</h3>
-      <Out href="/credits.txt">Full attributions and reuse terms</Out>
+      <Out href={import.meta.env.BASE_URL + 'credits.txt'}>Full attributions and reuse terms</Out>
       <Out href="https://github.com/Z-Anatomy/Models-of-human-anatomy">
         Z-Anatomy · CC BY-SA 4.0
       </Out>

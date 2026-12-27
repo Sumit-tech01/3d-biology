@@ -201,7 +201,7 @@ function App() {
             go(systems[0]);
           }}
         >
-          <img src="/mark.svg" alt="" />
+          <img src={import.meta.env.BASE_URL + 'mark.svg'} alt="" />
           Anatomia
         </button>
         <nav>
