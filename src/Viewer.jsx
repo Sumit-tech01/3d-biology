@@ -1,3 +1,4 @@
+import { clipping } from './studio/scene';
 import { software } from './software';
 import React, { useRef, useEffect, useState } from 'react';
 import * as T from 'three';
@@ -16,7 +17,25 @@ function engine(el, props) {
   const renderer = context
     ? new T.WebGLRenderer({ canvas, context, ...attributes })
     : software(canvas);
-  renderer.setPixelRatio(Math.min(2, Math.max(1.5, devicePixelRatio)));
+  let resolution = 0;
+  const middle = new T.Vector3(),
+    extent = new T.Vector3(),
+    section = new T.Vector4(0, 0, 0, -1);
+  function resize() {
+    const mode = props.current.display.quality;
+    const ratio =
+      mode === 'High'
+        ? 2
+        : mode === 'Economy'
+          ? 1
+          : Math.min(
+              2,
+              Math.max(1.5, devicePixelRatio),
+              Math.sqrt(3200000 / (w * h)),
+            );
+    if (ratio !== resolution) renderer.setPixelRatio((resolution = ratio));
+    renderer.setSize(w, h, false);
+  }
   const world = new T.Scene(),
     model = new T.Group(),
     camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.01, 12);
@@ -40,6 +59,30 @@ function engine(el, props) {
     const ndc = v.clone().applyMatrix4(model.matrixWorld).project(camera);
     return [((ndc.x + 1) * w) / 2, ((1 - ndc.y) * h) / 2];
   }
+  // Update the draw range and triangle picker from the same visibility mask.
+  function filterMesh(mesh, hidden) {
+    const info = mesh.userData;
+    if (info.hidden === hidden) return;
+    info.hidden = hidden;
+    if (!hidden.length && !info.original) return;
+    const removed = new Set(hidden),
+      stream = mesh.geometry.index;
+    const src = (info.original ??= stream.array.slice());
+    let start = 0,
+      length = 0;
+    info.ranges = [];
+    for (const range of info.all) {
+      if (!removed.has(range.item.key)) {
+        stream.array.set(src.subarray(start, range.end), length);
+        length += range.end - start;
+        info.ranges.push({ ...range, end: length });
+      }
+      start = range.end;
+    }
+    mesh.geometry.setDrawRange(0, length);
+    stream.needsUpdate = true;
+  }
+  let quality;
   function draw() {
     frame = null;
     const { current: p } = props;
@@ -55,10 +98,28 @@ function engine(el, props) {
     camera.position.set(-x / span, y / span, 4);
     camera.updateProjectionMatrix();
     model.position.copy(center).negate().applyQuaternion(model.quaternion);
-    for (const mesh of model.children)
-      if (mesh.material.uniforms)
-        mesh.material.uniforms.selected.value =
-          p.part && !p.only ? p.part.s * 1000 + p.part.i + 1 : -1;
+    const { display } = p;
+    if (quality !== display.quality) {
+      quality = display.quality;
+      resize();
+    }
+    section.set(...clipping(display, middle, extent));
+    for (const mesh of model.children) {
+      const { material } = mesh,
+        u = material.uniforms;
+      if (!u) {
+        mesh.visible = display.plane === 'Off' && display.opacity === 100;
+        continue;
+      }
+      filterMesh(mesh, display.hidden);
+      u.selected.value =
+        p.part && !p.only ? p.part.s * 1000 + p.part.i + 1 : -1;
+      u.section.value.copy(section);
+      u.strength.value = display.brightness / 100;
+      u.alpha.value = display.opacity / 100;
+      material.transparent = u.context.value || display.opacity < 100;
+      material.forceSinglePass = true;
+    }
     renderer.render(world, camera);
     const front =
       Math.cos(model.rotation.y) > 0.52 && Math.abs(model.rotation.x) < 0.64;
@@ -73,9 +134,17 @@ function engine(el, props) {
     shade.style.top = (h + size.y * span) / 2 + y + 'px';
     shade.style.left = w / 2 + x + 'px';
     tags.replaceChildren();
-    if (!front || !p.labels || p.only || p.layers.length) return;
+    if (
+      !front ||
+      !p.labels ||
+      p.only ||
+      p.layers.length ||
+      display.plane !== 'Off'
+    )
+      return;
     const used = [];
     for (let [item, name, side, offset, point] of anchors) {
+      if (display.hidden.includes(item.key)) continue;
       const [ax, ay] = project(point);
       if (ax < 3 || ax > w - 3 || ay < 4 || ay > h - 6) continue;
       const label = document.createElement('button');
@@ -150,7 +219,31 @@ function engine(el, props) {
     model.rotation.set(0, 0, 0);
     invalidate();
   }
-  let request = 0;
+  function preset(view) {
+    reset();
+    const half = Math.PI / 2;
+    const [rx, ry] = {
+      Front: [0, 0],
+      Back: [0, Math.PI],
+      Left: [0, -half],
+      Right: [0, half],
+      Top: [half, 0],
+      Bottom: [-half, 0],
+    }[view];
+    model.rotation.set(rx, ry, 0);
+    if (Math.abs(rx) > 1)
+      zoom = Math.min(
+        35,
+        Math.max(0.45, (Math.min(w / extent.x, h / extent.z) * 0.85) / scale),
+      );
+  }
+  let request = 0,
+    appliedCamera,
+    ready = false;
+  function snapshot() {
+    if (!ready || !w || !h) return null;
+    return [zoom, x / w, y / h, model.rotation.x, model.rotation.y];
+  }
   async function update() {
     const token = ++request;
     const { current: p } = props;
@@ -162,6 +255,7 @@ function engine(el, props) {
       !layers.includes(1)
     )
       layers.push(1);
+    ready = false;
     p.status('Loading 3D model');
     const guideBones = !p.only && layers.length === 1 && [7, 8].includes(s);
     if (guideBones) layers.push(1);
@@ -187,7 +281,7 @@ function engine(el, props) {
                 layers.some((v) => ![0, 1, 10, 13].includes(v)))));
         const mesh = new T.Mesh(geo, surface(p.only, ghost));
         if (ghost) mesh.raycast = () => {};
-        mesh.userData.ranges = ranges;
+        mesh.userData = { ranges, all: ranges };
         model.add(mesh);
         if (!(guideBones && idx === 1)) box.union(geo.boundingBox);
         if (!idx && !p.only) {
@@ -239,6 +333,8 @@ function engine(el, props) {
           }
         }
       });
+      box.getCenter(middle);
+      box.getSize(extent);
       box.getCenter(center);
       box.getSize(size);
       if (layers.includes(0) && !p.only && !layers.includes(3)) {
@@ -265,6 +361,15 @@ function engine(el, props) {
         size.y = diameter * 1.14;
       }
       reset();
+      if (p.restoreCamera && p.restoreCamera !== appliedCamera) {
+        appliedCamera = p.restoreCamera;
+        const [mag, dx, dy, rx, ry] = appliedCamera;
+        zoom = mag;
+        x = dx * (w || el.clientWidth);
+        y = dy * (h || el.clientHeight);
+        model.rotation.set(rx, ry, 0);
+      }
+      ready = true;
       p.status('');
     } catch (e) {
       console.error(e);
@@ -289,7 +394,7 @@ function engine(el, props) {
   const bounds = new ResizeObserver(() => {
     w = el.clientWidth;
     h = el.clientHeight;
-    renderer.setSize(w, h, false);
+    if (w && h) resize();
     invalidate();
   });
   bounds.observe(el);
@@ -334,6 +439,7 @@ function engine(el, props) {
   canvas.onpointerup = (e) => {
     touches.delete(e.pointerId);
     if (
+      !ready ||
       moved ||
       e.button !== 0 ||
       (props.current.only && !props.current.only.members)
@@ -348,6 +454,12 @@ function engine(el, props) {
       camera,
     );
     const first = picker.intersectObjects(model.children).find((hit) => {
+      const pos = model.worldToLocal(hit.point.clone());
+      if (
+        section.x * pos.x + section.y * pos.y + section.z * pos.z + section.w >
+        0
+      )
+        return false;
       const range = hit.object.userData.ranges.find(
         (range) => hit.faceIndex * 3 < range.end,
       );
@@ -410,6 +522,8 @@ function engine(el, props) {
     invalidate,
     reset,
     magnify,
+    preset,
+    snapshot,
     dispose() {
       disposed = true;
       bounds.disconnect();
@@ -435,8 +549,11 @@ export default function Viewer({ controls, ...props }) {
   }, []);
   useEffect(() => {
     controls.current?.update();
-  }, [props.system, props.sex, props.only, props.layers]);
-  useEffect(() => controls.current?.invalidate(), [props.part, props.labels]);
+  }, [props.system, props.sex, props.only, props.layers, props.restoreCamera]);
+  useEffect(
+    () => controls.current?.invalidate(),
+    [props.part, props.labels, props.display],
+  );
   return (
     <div className="viewer" ref={ref}>
       <div className="shade" />

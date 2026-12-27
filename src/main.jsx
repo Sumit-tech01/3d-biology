@@ -20,6 +20,7 @@ import {
   Maximize,
   Minimize,
   Tags,
+  Scissors,
   PanelLeftClose,
   PanelLeftOpen,
   ArrowUpRight,
@@ -37,7 +38,9 @@ import Viewer from './Viewer';
 import { Guide, Icon, Tool } from './Guide';
 import Dialogs from './Dialogs';
 
-import { migrate, systemKey } from './atlas/catalog';
+import { Studio } from './studio/Studio';
+import { initial, resolveScene, standalone } from './studio/scene';
+import { migrate, systemKey, systemIds } from './atlas/catalog';
 import { Regions } from './atlas/Regions';
 import './workspace.css';
 const nav = [
@@ -48,6 +51,14 @@ const nav = [
 ];
 const small = () => matchMedia('(max-width: 960px)').matches;
 function App({ groups }) {
+  const [display, change] = useState(initial),
+    [studio, setStudio] = useState(false),
+    [restoreCamera, restore] = useState(null);
+  function clearScene() {
+    change({ ...initial, quality: display.quality });
+    setStudio(false);
+    restore(null);
+  }
   const [regions, setRegions] = useState(false);
   const [system, setSystem] = useState(0),
     [layers, setLayers] = useState([]),
@@ -116,6 +127,7 @@ function App({ groups }) {
     }
   }
   function go(a) {
+    clearScene();
     show(null);
     showMenu(false);
     if (a.s === 12) setSex('Female');
@@ -128,6 +140,7 @@ function App({ groups }) {
   }
   function switchSex(next) {
     if (sex === next) return;
+    clearScene();
     setSex(next);
     setLayers([]);
     choose(null);
@@ -146,8 +159,9 @@ function App({ groups }) {
       localStorage.setItem('anatomia-saved', JSON.stringify(next));
     } catch {}
   }
-  const separate = (n) => [11, 12].includes(n) || [11, 12].includes(system);
+  const separate = (n) => standalone(n) || standalone(system);
   function overlay(n) {
+    clearScene();
     if (separate(n)) {
       go(systems[n]);
       return;
@@ -164,6 +178,7 @@ function App({ groups }) {
       );
   }
   function isolate() {
+    clearScene();
     if (only) {
       setOnly(null);
       if (small()) setRight(false);
@@ -176,6 +191,52 @@ function App({ groups }) {
       if (small()) setRight(false);
     }
   }
+  function openStudio() {
+    setRight(true);
+    setFull(false);
+    setStudio(true);
+    if (small()) setLeft(false);
+  }
+  const tools = (
+    <Studio
+      {...{ groups, part, display, change }}
+      only={!!only}
+      label={part?.name ?? systems[system].name}
+      close={() => {
+        setStudio(false);
+        setRight(false);
+      }}
+      guide={() => setStudio(false)}
+      preset={(key) => controls.current?.preset(key)}
+      hide={() => {
+        change({ ...display, hidden: [...display.hidden, part.key] });
+        choose(null);
+      }}
+      save={() => ({
+        version: 1,
+        sex,
+        part: part?.key ?? null,
+        only: !!only,
+        labels,
+        system: systemIds[system],
+        layers: layers.map((s) => systemIds[s]),
+        display,
+        camera: controls.current?.snapshot(),
+      })}
+      restore={(data) => {
+        const r = resolveScene(data, groups);
+        if (data.sex === 'Female' && r.part && !shared(r.part))
+          throw Error('Incompatible part');
+        setSystem(r.system);
+        setSex(data.sex);
+        setLayers(r.layers);
+        setLabels(data.labels);
+        choose(r.part, data.only);
+        change(data.display);
+        restore([...data.camera]);
+      }}
+    />
+  );
   const guide = (
     <Guide
       {...{ s, groups, part, tab, setTab, go, sex, only, isolate, save }}
@@ -400,6 +461,8 @@ function App({ groups }) {
           <Viewer
             {...{
               controls,
+              display,
+              restoreCamera,
               mode,
               labels,
               sex,
@@ -414,6 +477,7 @@ function App({ groups }) {
             <button
               className="leave panel"
               onClick={() => {
+                clearScene();
                 choose(null);
                 if (small()) setRight(false);
               }}
@@ -458,6 +522,17 @@ function App({ groups }) {
             >
               <Tags />
             </Tool>
+            <Tool
+              title="Dissection studio"
+              className={
+                studio || display.plane !== 'Off' || display.hidden.length
+                  ? 'active'
+                  : ''
+              }
+              onClick={openStudio}
+            >
+              <Scissors />
+            </Tool>
             <Tool title="Reset view" onClick={() => controls.current?.reset()}>
               <RotateCcw />
             </Tool>
@@ -471,7 +546,11 @@ function App({ groups }) {
         </div>
         {!full &&
           (right ? (
-            guide
+            studio ? (
+              tools
+            ) : (
+              guide
+            )
           ) : (
             <Tool
               title="Open guide"

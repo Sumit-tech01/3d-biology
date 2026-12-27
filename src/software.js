@@ -4,13 +4,17 @@ import { Matrix4, Vector3 } from 'three';
 // Reuse the same camera, mesh buffers and picking code as the hardware renderer.
 export function software(canvas) {
   const ctx = canvas.getContext('2d');
-  let image, depth, w, h;
+  let image,
+    depth,
+    w,
+    h,
+    ratio = 1.5;
   const pos = new Vector3(),
     normal = new Vector3(),
     m = new Matrix4();
   function setSize(width, height) {
-    w = canvas.width = Math.ceil(width * 1.5);
-    h = canvas.height = Math.ceil(height * 1.5);
+    w = canvas.width = Math.ceil(width * ratio);
+    h = canvas.height = Math.ceil(height * ratio);
     if (!w || !h) return;
     image = ctx.createImageData(w, h);
     depth = new Float32Array(w * h);
@@ -22,6 +26,11 @@ export function software(canvas) {
     const tint = attr.pigment?.array;
     const ghost = state?.context.value;
     const count = attr.position.count;
+    const slice = state?.section.value,
+      cut =
+        slice && (slice.x || slice.y || slice.z)
+          ? new Float32Array(count)
+          : null;
     const v = new Float32Array(count * 6);
     m.multiplyMatrices(
       camera.projectionMatrix,
@@ -40,6 +49,8 @@ export function software(canvas) {
         v[j] = NaN;
         continue;
       }
+      if (cut)
+        cut[i] = pos.x * slice.x + pos.y * slice.y + pos.z * slice.z + slice.w;
       pos.applyMatrix4(m);
       v[j] = ((1 + pos.x) * w) / 2;
       v[j + 1] = ((1 - pos.y) * h) / 2;
@@ -71,12 +82,13 @@ export function software(canvas) {
         const base = rgb
           ? rgb[c]
           : tint[4 * i + c] * (part < 2000 && tint[4 * i + 1] > 200 ? 0.85 : 1);
-        v[j + 3 + c] = base * light + spec;
+        v[j + 3 + c] = (base * light + spec) * (state?.strength.value ?? 1);
       }
     }
     const indices = g.index.array,
       pix = image.data;
-    for (let f = 0; f < indices.length; f += 3) {
+    const limit = Math.min(g.index.count, g.drawRange.count);
+    for (let f = 0; f < limit; f += 3) {
       const a = indices[f] * 6,
         b = indices[f + 1] * 6,
         c = indices[f + 2] * 6;
@@ -98,6 +110,14 @@ export function software(canvas) {
           const t = ((y - ay) * (bx - ax) - (x - ax) * (by - ay)) / det;
           const r = 1 - u - t;
           if (r < 0 || u < 0 || t < 0) continue;
+          if (
+            cut &&
+            r * cut[indices[f]] +
+              u * cut[indices[f + 1]] +
+              t * cut[indices[f + 2]] >
+              0
+          )
+            continue;
           const k = y * w + x,
             z = r * v[a + 2] + u * v[b + 2] + t * v[c + 2];
           if (z >= depth[k] || (ghost && pix[k * 4 + 3] === 255)) continue;
@@ -107,13 +127,15 @@ export function software(canvas) {
               r * v[a + 3 + channel] +
               u * v[b + 3 + channel] +
               t * v[c + 3 + channel];
-          pix[k * 4 + 3] = ghost ? 58 : 255;
+          pix[k * 4 + 3] = ghost ? 58 : 255 * (state?.alpha.value ?? 1);
         }
     }
   }
   return {
     setSize,
-    setPixelRatio() {},
+    setPixelRatio(value) {
+      ratio = value;
+    },
     dispose() {},
     render(world, camera) {
       if (!w || !h) return;
@@ -123,9 +145,11 @@ export function software(canvas) {
       depth.fill(Infinity);
       const objects = world.children[0].children;
       for (const mesh of objects)
-        if (!mesh.material.transparent) paint(mesh, camera);
+        if (mesh.visible && !mesh.material.uniforms?.context.value)
+          paint(mesh, camera);
       for (const mesh of objects)
-        if (mesh.material.transparent) paint(mesh, camera);
+        if (mesh.visible && mesh.material.uniforms?.context.value)
+          paint(mesh, camera);
       ctx.putImageData(image, 0, 0);
     },
   };

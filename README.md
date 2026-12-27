@@ -37,3 +37,7 @@ See [credits and licenses](public/credits.txt) before reusing or distributing an
 - `public/data/index.json` groups structures by view. Each row holds the upstream identifier, vertex count, index count, hex palette, region and neighboring row indices. Bookmarks use the system slug, record kind and original name. Old bookmarks migrate against the v1 index.
 - Each gzip-compressed numbered binary file stores meshes sequentially in index order. For each mesh, read three little-endian unsigned 16-bit coordinates per vertex, a byte per vertex for the palette index, a byte for ambient occlusion and a little-endian unsigned 16-bit triangle index stream. See `src/models.js` for axis conversion and scale. Files with an s suffix are smaller overview meshes with separate counts. Isolation uses the more detailed geometry.
 - Files with an a prefix hold compressed JSON descriptions, original links and related terms. The assembly lists in `src/assemblies.json` reference mesh indices. Landmark definitions, curated explanations and system guides live in `src/labels.js`, `src/notes.js` and `src/lessons.js`.
+
+## Dissection studio
+
+Open the scissors in the dock for six camera presets, resolution, lighting, opacity and sections. Select an individual mesh to hide it. Restore hidden parts from the same panel. Open edges are surface clips. Internal tissue is unknown. Use Notebook to save, export or delete up to 20 scenes with short notes on this device. Keep patient information out.

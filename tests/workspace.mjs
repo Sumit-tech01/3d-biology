@@ -94,6 +94,110 @@ try {
     await shot(name);
     if (name === 'mobile') await a11y();
   }
+  const frame = async () => {
+    await loaded();
+    return page.locator('.viewer canvas').evaluate((canvas) => {
+      const ctx = canvas.getContext('webgl2');
+      const pixels = new Uint8Array(canvas.width * canvas.height * 4);
+      ctx.readPixels(
+        0,
+        0,
+        canvas.width,
+        canvas.height,
+        ctx.RGBA,
+        ctx.UNSIGNED_BYTE,
+        pixels,
+      );
+      let total = 0,
+        hash = 0;
+      const grid = Array(256 * 4).fill(0);
+      for (let i = 3; i < pixels.length; i += 4) {
+        if (pixels[i]) total++;
+        const j = i >> 2,
+          cell =
+            4 *
+            (Math.floor(((j / canvas.width) * 16) / canvas.height) * 16 +
+              Math.floor(((j % canvas.width) * 16) / canvas.width));
+        for (let c = 0; c < 4; c++) grid[cell + c] += pixels[i - c];
+        hash = (Math.imul(hash, 31) + pixels[i] + pixels[i - 1]) >>> 0;
+      }
+      return { total, hash, grid };
+    });
+  };
+  async function compare(ref) {
+    const now = await frame();
+    const difference =
+      now.grid.reduce(
+        (sum, value, i) => sum + Math.abs(value - ref.grid[i]),
+        0,
+      ) /
+      (4 * 255 * ref.total);
+    console.log('Normalized frame difference', difference);
+    assert.ok(difference < 0.004);
+  }
+  const before = await frame();
+  await click('Deltoid');
+  await click('Dissection studio');
+  await page
+    .locator('.studio button')
+    .filter({ hasText: /^Hide / })
+    .click();
+  await by('Deltoid').waitFor({ state: 'hidden' });
+  await page
+    .locator('.studio button')
+    .filter({ hasText: /^Restore / })
+    .click();
+  await by('Deltoid').waitFor();
+  await compare(before);
+  const plane = page.getByLabel('Section plane');
+  await plane.selectOption('Sagittal');
+  const cut = await frame();
+  assert.ok(cut.total > before.total * 0.35 && cut.total < before.total * 0.65);
+  await page.getByLabel('Reverse cut').check();
+  assert.notEqual((await frame()).hash, cut.hash);
+  await click('Right');
+  await plane.selectOption('Oblique');
+  await page.getByLabel('Azimuth').press('ArrowLeft');
+  await click('Front');
+  await page.getByLabel('Resolution').selectOption('Economy');
+  await page.getByLabel('Surface opacity').press('ArrowLeft');
+  await loaded();
+  await shot('section');
+  await click('Zoom in');
+  const target = await frame();
+  await a11y();
+  await click('Notebook');
+  await page.getByLabel('Scene name').fill('Frontal study');
+  await page.getByLabel('Study notes').fill('Identify the cut surfaces');
+  await click('Save scene');
+  await by('Frontal study').waitFor();
+  const href = await page.getByText('Export notebook').getAttribute('href');
+  assert.equal(
+    JSON.parse(decodeURIComponent(href.split(',')[1]))[0].title,
+    'Frontal study',
+  );
+  await page.reload();
+  await by('Deltoid').waitFor();
+  await click('Dissection studio');
+  await click('Notebook');
+  await click('Frontal study');
+  await click('View tools');
+  assert.equal(await plane.inputValue(), 'Oblique');
+  assert.equal(await page.getByLabel('Azimuth').inputValue(), '44');
+  await compare(target);
+  await click('Reset studio');
+  await compare(before);
+  await click('Notebook');
+  page.once('dialog', (dialog) => dialog.accept());
+  await click('Delete Frontal study');
+  await by('Frontal study').waitFor({ state: 'hidden' });
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('/');
+  await page.keyboard.type('Heart');
+  await page.keyboard.press('Enter');
+  await by('Exit isolation').waitFor();
+  assert.equal(await page.locator('.gh h2').textContent(), 'Heart');
+  console.log('Studio, keyboard workflow and saved frame restoration passed');
   assert.deepEqual(errors, []);
   console.log(
     'Recovery, migration, regions, evidence and responsive checks passed',

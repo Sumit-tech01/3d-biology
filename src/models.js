@@ -128,6 +128,9 @@ export function surface(only, context) {
     transparent: context,
     depthWrite: !context,
     uniforms: {
+      section: { value: new T.Vector4(0, 0, 0, -1) },
+      strength: { value: 1 },
+      alpha: { value: 1 },
       selected: { value: -1 },
       context: { value: context },
       isolated: { value: !!only },
@@ -147,9 +150,13 @@ export function surface(only, context) {
     fragmentShader: `
  varying vec3 N; varying vec3 P; varying vec4 col; varying float code;
  uniform float selected;
+ uniform vec4 section;
+ uniform float strength;
+ uniform float alpha;
  uniform bool context;
  uniform bool isolated;
  void main(){
+  if(dot(section.xyz,P)+section.w>0.)discard;
   if(!isolated && (abs(code-135.5)<.6 || abs(code-235.5)<.6) && abs(P.x)<(.064+min(0.,P.y-1.07)*.15) && P.z>.032)discard;
   vec3 n=normalize(N);
   if(n.z<0.)n=-n;
@@ -169,7 +176,7 @@ export function surface(only, context) {
   rgb*=vec3(1.-.87*ao,1.-ao,1.-ao);
   if(abs(code-selected)<.45)rgb=mix(rgb,vec3(.08,.47,1.)*(.75+.35*light),.87);
   if(context)gl_FragColor=vec4(vec3(.51,.64,.76)*(.87+.18*light),.052);
-  else gl_FragColor=vec4(rgb,1.);
+  else gl_FragColor=vec4(rgb*strength,alpha);
  }
  `,
   });

@@ -11,3 +11,5 @@
 No baseline microscopy, specialized cell atlas, clinical imaging, physiology simulations, pathology, molecular data, embryology, official curricula, AI or faculty service.
 
 The new workspace supports Systems and Regions, stable device bookmarks and a coverage table. The Sources tab shows local IDs, rights caveats and review state. Both modes use shared base proportions. A heuristic filters some male-specific records. HRA and cell geometry cannot overlay unrelated coordinate frames.
+
+The studio offers six presets, lighting, global surface opacity, three resolution modes, individual hiding and adjustable anatomical and oblique sectioning. The cut has open edges. Labels are suppressed during clipping. Local notebook views can be saved, restored, exported and deleted.
