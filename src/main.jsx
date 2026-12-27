@@ -1,0 +1,458 @@
+import React, { useState, useRef, useEffect } from 'react';
+import { createRoot } from 'react-dom/client';
+import {
+  Box,
+  BookOpen,
+  GraduationCap,
+  Bookmark,
+  Search,
+  CircleHelp,
+  Layers,
+  Eye,
+  EyeOff,
+  Mars,
+  Venus,
+  Rotate3d,
+  RotateCcw,
+  Hand,
+  Minus,
+  Plus,
+  Maximize,
+  Minimize,
+  Tags,
+  PanelLeftClose,
+  PanelLeftOpen,
+  ArrowUpRight,
+  PanelRightOpen,
+  Info,
+  X,
+  Menu,
+  ChevronRight,
+} from 'lucide-react';
+import '@fontsource-variable/inter';
+import './style.css';
+import { systems } from './lessons';
+import { index, shared } from './models';
+import Viewer from './Viewer';
+import { Guide, Icon, Tool } from './Guide';
+import Dialogs from './Dialogs';
+
+const nav = [
+  ['Explorer', Box],
+  ['Library', BookOpen],
+  ['Quizzes', GraduationCap],
+  ['Saved', Bookmark],
+];
+const small = () => matchMedia('(max-width: 960px)').matches;
+function App() {
+  const [groups, setGroups] = useState([]),
+    [system, setSystem] = useState(0),
+    [layers, setLayers] = useState([]),
+    [sex, setSex] = useState('Male');
+  const [part, setPart] = useState(null),
+    [only, setOnly] = useState(null),
+    [tab, setTab] = useState('Overview');
+  const [left, setLeft] = useState(() => !small()),
+    [right, setRight] = useState(() => !small()),
+    [mode, setMode] = useState('rotate'),
+    [labels, setLabels] = useState(true),
+    [full, setFull] = useState(false);
+  const [modal, show] = useState(null),
+    [menu, showMenu] = useState(false);
+  const [saved, setSaved] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('anatomia-saved')) || [];
+    } catch {
+      return [];
+    }
+  });
+  const controls = useRef();
+  useEffect(() => {
+    index.then(setGroups);
+    const m = matchMedia('(max-width: 960px)');
+    const change = () => {
+      setLeft(!small());
+      setRight(!small());
+    };
+    m.addEventListener('change', change);
+    return () => m.removeEventListener('change', change);
+  }, []);
+  useEffect(() => {
+    function key(e) {
+      if (modal) return;
+      if (e.key === 'Escape') {
+        setFull(false);
+        showMenu(false);
+        if (small()) {
+          setRight(false);
+          setLeft(false);
+        }
+      }
+      if (
+        (e.key === '/' ||
+          ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) &&
+        e.target.tagName !== 'INPUT'
+      ) {
+        e.preventDefault();
+        show('Search');
+      }
+    }
+    window.addEventListener('keydown', key);
+    return () => window.removeEventListener('keydown', key);
+  }, [modal]);
+  function choose(a, focus = false) {
+    setTab('Overview');
+    setPart(a);
+    setOnly(focus ? a : null);
+    if (a) {
+      setRight(true);
+      if (small()) setLeft(false);
+      if (full) setFull(false);
+    }
+  }
+  function go(a) {
+    show(null);
+    showMenu(false);
+    if (a.s === 12) setSex('Female');
+    if (a.s === 9 || !shared(a)) setSex('Male');
+    setSystem(a.s);
+    setLayers([]);
+    choose(a.key ? a : null, true);
+    setRight(!small() || !!a.key);
+    if (small()) setLeft(false);
+  }
+  function switchSex(next) {
+    if (sex === next) return;
+    setSex(next);
+    setLayers([]);
+    choose(null);
+    if (system === 9 || system === 12) setSystem(next === 'Male' ? 9 : 12);
+  }
+  const list = [0, 1, 2, 3, 4, 5, 6, 7, 8, sex === 'Male' ? 9 : 12, 10, 13, 11];
+  const s = part?.s ?? system;
+  const bookmark = part?.key ?? String(system);
+  const marked = saved.includes(bookmark);
+  function save() {
+    const next = marked
+      ? saved.filter((x) => x !== bookmark)
+      : [bookmark, ...saved];
+    setSaved(next);
+    try {
+      localStorage.setItem('anatomia-saved', JSON.stringify(next));
+    } catch {}
+  }
+  function overlay(n) {
+    if (n === 11 || system === 11) {
+      go(systems[n]);
+      return;
+    }
+    choose(null);
+    if (n === system) {
+      if (layers.length) {
+        setSystem(layers[0]);
+        setLayers(layers.slice(1));
+      } else go(systems[n]);
+    } else
+      setLayers(
+        layers.includes(n) ? layers.filter((i) => i !== n) : [...layers, n],
+      );
+  }
+  function isolate() {
+    if (only) {
+      setOnly(null);
+      if (small()) setRight(false);
+    } else {
+      if (s !== system) {
+        setSystem(s);
+        setLayers([]);
+      }
+      setOnly(part);
+      if (small()) setRight(false);
+    }
+  }
+  const guide = (
+    <Guide
+      {...{ s, groups, part, tab, setTab, go, sex, only, isolate, save }}
+      saved={marked}
+      video={show}
+      back={() => {
+        choose(null);
+        setRight(!small());
+      }}
+      close={() => setRight(false)}
+      credits={() => show('Credits')}
+    />
+  );
+  const navigate = (name) => {
+    showMenu(false);
+    if (name === 'Explorer') {
+      show(null);
+      setFull(false);
+      controls.current?.reset();
+    } else show(name);
+  };
+  return (
+    <>
+      <header>
+        <button
+          className="logo"
+          onClick={() => {
+            setFull(false);
+            go(systems[0]);
+          }}
+        >
+          <img src="/mark.svg" alt="" />
+          Anatomia
+        </button>
+        <nav>
+          {nav.map(([label, I], i) => (
+            <button
+              onClick={() => navigate(label)}
+              className={!i ? 'active' : ''}
+              key={label}
+            >
+              <I />
+              {label}
+            </button>
+          ))}
+        </nav>
+        <button className="search" onClick={() => show('Search')}>
+          <Search />
+          <span>Search anatomy...</span>
+          <kbd>/</kbd>
+        </button>
+        <Tool title="Explorer help" onClick={() => show('Explorer help')}>
+          <CircleHelp />
+        </Tool>
+        <a
+          className="avatar"
+          target="_blank"
+          rel="noreferrer"
+          href="https://sumitjagtap.dev"
+          title="Sumit Jagtap · Portfolio"
+        >
+          SJ
+        </a>
+        <Tool
+          className="hamburger"
+          title="Navigation menu"
+          onClick={() => showMenu(!menu)}
+        >
+          {menu ? <X /> : <Menu />}
+        </Tool>
+        {menu && (
+          <div className="menu panel">
+            {nav.map(([label, I]) => (
+              <button key={label} onClick={() => navigate(label)}>
+                <I />
+                {label}
+              </button>
+            ))}
+            <button onClick={() => navigate('Credits')}>Credits</button>
+          </div>
+        )}
+      </header>
+      <main
+        className={[
+          left && !full ? 'left' : '',
+          right && !full ? 'right' : '',
+          full ? 'full' : '',
+        ].join(' ')}
+      >
+        {!full &&
+          (left ? (
+            <aside className="panel systems">
+              <div className="line">
+                <Layers className="layer" />
+                <h2>Body Systems</h2>
+                <Tool title="Collapse systems" onClick={() => setLeft(false)}>
+                  <PanelLeftClose />
+                </Tool>
+              </div>
+              <div className="systemScroll">
+                {list.map((n) => {
+                  const active = system === n,
+                    visible = active || layers.includes(n),
+                    a = systems[n];
+                  return (
+                    <div
+                      key={n}
+                      className={
+                        'system ' +
+                        (active ? 'current' : '') +
+                        (n === 11 ? ' cell' : '')
+                      }
+                    >
+                      <button onClick={() => go(a)}>
+                        <Icon s={n} />
+                        {a.name}
+                      </button>
+                      {n === 11 ? (
+                        <Tool title="Explore cell" onClick={() => go(a)}>
+                          <ChevronRight />
+                        </Tool>
+                      ) : (
+                        <Tool
+                          title={
+                            active && !layers.length
+                              ? 'Show only ' + a.name
+                              : (visible ? 'Hide ' : 'Overlay ') + a.name
+                          }
+                          onClick={() => overlay(n)}
+                          className={visible ? 'blue' : ''}
+                        >
+                          {visible ? <Eye /> : <EyeOff />}
+                        </Tool>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </aside>
+          ) : (
+            <Tool
+              className="panel reopen l"
+              title="Body systems"
+              onClick={() => {
+                setLeft(true);
+                if (small()) setRight(false);
+              }}
+            >
+              <PanelLeftOpen />
+              <span>Systems</span>
+            </Tool>
+          ))}
+        <div className="stage">
+          {!full && (
+            <div className="gender panel">
+              {[
+                ['Male', Mars],
+                ['Female', Venus],
+              ].map(([name, I]) => (
+                <button
+                  key={name}
+                  className={name === sex ? 'on' : ''}
+                  onClick={() => switchSex(name)}
+                >
+                  <I />
+                  {name}
+                </button>
+              ))}
+            </div>
+          )}
+          <Viewer
+            {...{
+              controls,
+              mode,
+              labels,
+              sex,
+              system,
+              part,
+              only,
+              layers,
+              choose,
+            }}
+          />
+          {only && (
+            <button
+              className="leave panel"
+              onClick={() => {
+                choose(null);
+                if (small()) setRight(false);
+              }}
+            >
+              <X size={16} />
+              Exit isolation
+            </button>
+          )}
+          <div className="dock panel">
+            <Tool
+              title="Rotate"
+              className={mode === 'rotate' ? 'active' : ''}
+              onClick={() => setMode('rotate')}
+            >
+              <Rotate3d />
+            </Tool>
+            <Tool
+              title="Pan"
+              className={mode === 'pan' ? 'active' : ''}
+              onClick={() => setMode('pan')}
+            >
+              <Hand />
+            </Tool>
+            <b />
+            <Tool
+              title="Zoom out"
+              onClick={() => controls.current?.magnify(0.8)}
+            >
+              <Minus />
+            </Tool>
+            <Tool
+              title="Zoom in"
+              onClick={() => controls.current?.magnify(1.25)}
+            >
+              <Plus />
+            </Tool>
+            <b />
+            <Tool
+              title={labels ? 'Hide labels' : 'Show labels'}
+              className={labels ? 'active' : ''}
+              onClick={() => setLabels(!labels)}
+            >
+              <Tags />
+            </Tool>
+            <Tool title="Reset view" onClick={() => controls.current?.reset()}>
+              <RotateCcw />
+            </Tool>
+            <Tool
+              title={full ? 'Exit expanded view' : 'Expand view'}
+              onClick={() => setFull(!full)}
+            >
+              {full ? <Minimize /> : <Maximize />}
+            </Tool>
+          </div>
+        </div>
+        {!full &&
+          (right ? (
+            guide
+          ) : (
+            <Tool
+              title="Open guide"
+              className="panel reopen r"
+              onClick={() => {
+                setRight(true);
+                if (small()) setLeft(false);
+              }}
+            >
+              <PanelRightOpen />
+              <span>Guide</span>
+            </Tool>
+          ))}
+        {!full && (
+          <>
+            <button className="credit" onClick={() => show('Credits')}>
+              <Info size={14} /> Sources & credits
+            </button>
+            <a
+              href="https://sumitjagtap.dev"
+              className="author"
+              rel="noreferrer"
+              target="_blank"
+            >
+              Built by <strong>Sumit Jagtap</strong>
+              <ArrowUpRight size={14} />
+            </a>
+          </>
+        )}
+      </main>
+      {modal && (
+        <Dialogs
+          key={modal.s ?? modal}
+          {...{ modal, groups, go, saved, show }}
+          close={() => show(null)}
+        />
+      )}
+    </>
+  );
+}
+createRoot(document.querySelector('#root')).render(<App />);
