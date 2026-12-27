@@ -4,14 +4,14 @@ An interactive 3D human anatomy atlas built with React, Three.js and Vite. Model
 
 ## Run locally
 
-Use Node 22.12 or newer and npm. Development was tested with Node 24.
+Use Node 22.18 or newer and npm. Development was tested with Node 24.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Use `npm run build` to generate the static site in `dist/`. Host the complete directory at the site root. Serve the binary assets as ordinary files. They contain compressed payloads that the client decodes with DecompressionStream. The viewer uses WebGL 2 when available and has a software rendering path for browsers without it.
+Use `npm run build` to generate the static site in `dist/`. Host the complete directory over HTTPS or localhost for Web Crypto. Serve the binary assets as ordinary files. They contain compressed payloads that the client decodes with DecompressionStream. The viewer uses WebGL 2 when available and has a software rendering path for browsers without it.
 
 ## Test
 
@@ -28,12 +28,12 @@ Use `npm run build` to generate the static site in `dist/`. Host the complete di
 
 The atlas includes 3,172 indexed meshes across 14 views, including left and right counterparts, subdivisions and repeated organelles. Another 35 combined views reuse those meshes. These numbers are not counts of unique organs. The atlas is selective and not clinically validated.
 
-Shared body geometry comes from Z-Anatomy. Female mode illustrates different proportions on that same base and uses distinct Human Reference Atlas models for the uterus, uterine tubes and ovaries. It is not a complete independently scanned female body. The cell is a schematic cutaway, not a catalog of cell types. Some small features are simplified, displaced or hidden for teaching. Nearby links are estimated from mesh proximity within a system and do not imply a physiological connection.
+Shared body geometry comes from Z-Anatomy. Female mode shares the base proportions, filters selected male-specific labels and offers distinct Human Reference Atlas models for the uterus, uterine tubes and ovaries. It is not a complete independently scanned female body. The cell is a schematic cutaway, not a catalog of cell types. Some small features are simplified, displaced or hidden for teaching. Nearby links are estimated from mesh proximity within a system and do not imply a physiological connection.
 
 See [credits and licenses](public/credits.txt) before reusing or distributing any data. Some upstream assets have noncommercial restrictions. The Sources tab links to readings and individual Wikipedia references when available. Atlas entries can refer to a broader structure and may contain translation or extraction errors. Short notes and system context supplement missing entries. This is a study aid and is not for medical decisions.
 
 ## Data layout
 
-- `public/data/index.json` groups structures by view. Each row holds the upstream identifier, vertex count, index count, hex palette, region and neighboring row indices. Bookmarks use the view number and row index.
+- `public/data/index.json` groups structures by view. Each row holds the upstream identifier, vertex count, index count, hex palette, region and neighboring row indices. Bookmarks use the system slug, record kind and original name. Old bookmarks migrate against the v1 index.
 - Each gzip-compressed numbered binary file stores meshes sequentially in index order. For each mesh, read three little-endian unsigned 16-bit coordinates per vertex, a byte per vertex for the palette index, a byte for ambient occlusion and a little-endian unsigned 16-bit triangle index stream. See `src/models.js` for axis conversion and scale. Files with an s suffix are smaller overview meshes with separate counts. Isolation uses the more detailed geometry.
 - Files with an a prefix hold compressed JSON descriptions, original links and related terms. The assembly lists in `src/assemblies.json` reference mesh indices. Landmark definitions, curated explanations and system guides live in `src/labels.js`, `src/notes.js` and `src/lessons.js`.

@@ -1,3 +1,5 @@
+import { systemKey } from './atlas/catalog';
+import manifest from './atlas/manifest.json';
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Search,
@@ -141,7 +143,9 @@ function Credits() {
         an educational atlas, not a diagnostic tool.
       </p>
       <h3>Geometry and definitions</h3>
-      <Out href={import.meta.env.BASE_URL + 'credits.txt'}>Full attributions and reuse terms</Out>
+      <Out href={import.meta.env.BASE_URL + 'credits.txt'}>
+        Full attributions and reuse terms
+      </Out>
       <Out href="https://github.com/Z-Anatomy/Models-of-human-anatomy">
         Z-Anatomy · CC BY-SA 4.0
       </Out>
@@ -205,10 +209,10 @@ export default function Dialogs({ modal, close, groups, go, saved, show }) {
           : 3;
   if (q) items.sort((a, b) => score(a) - score(b));
   const entries = saved
-    .map((k) =>
-      k.includes(':')
-        ? groups.flat().find((a) => a.key === k)
-        : systems[Number(k)],
+    .map(
+      (k) =>
+        systems.find((a) => systemKey(a.s) === k) ||
+        groups.flat().find((a) => a.key === k),
     )
     .filter(Boolean);
   return (
@@ -279,6 +283,53 @@ export default function Dialogs({ modal, close, groups, go, saved, show }) {
             </button>
           </div>
         ))}
+      {modal === 'Coverage' && (
+        <section className="coverage">
+          <p>
+            {manifest.coverage
+              .reduce((n, r) => n + r.meshes, 0)
+              .toLocaleString('en-US')}{' '}
+            meshes across {groups.length} views. Linked entries can describe
+            broader structures. All mappings await expert review.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>View</th>
+                <th>Meshes</th>
+                <th>Groups</th>
+                <th>Linked</th>
+              </tr>
+            </thead>
+            <tbody>
+              {manifest.coverage.map((row, i) => (
+                <tr key={i}>
+                  <th>
+                    <button onClick={() => go(systems[i])}>
+                      {systems[i].name}
+                      {i === 12 ? ' · F' : i === 9 ? ' · M' : ''}
+                    </button>
+                  </th>
+                  <td>{row.meshes}</td>
+                  <td>{groups[i].length - row.meshes}</td>
+                  <td>{row.linked}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>
+            Groups reuse meshes. Totals include subdivisions and repeated
+            organelles. Unique verified structures are unknown. No official
+            curriculum mappings are verified.
+          </p>
+          <p>
+            Female reproductive organs have separate reference models. Shared
+            anatomy uses one base. No independent pediatric, fetal or whole
+            female reference is included.
+          </p>
+          <button onClick={() => show('Credits')}>Sources and rights</button>
+        </section>
+      )}
       {modal === 'Quizzes' && <Quiz go={go} />}
       {modal === 'Credits' && <Credits />}
       {modal === 'Explorer help' && (
@@ -297,11 +348,10 @@ export default function Dialogs({ modal, close, groups, go, saved, show }) {
           </p>
           <h3>Male and female views</h3>
           <p>
-            The views share a base atlas. Female mode adjusts proportions
-            schematically and uses separate Human Reference Atlas models for the
-            uterus, uterine tubes and ovaries. Select Reproductive to explore
-            the differences. The atlas does not cover every variation or
-            structure.
+            The views share a base atlas. Female mode uses separate Human
+            Reference Atlas models for the uterus, uterine tubes and ovaries.
+            Select Reproductive to explore the differences. The atlas does not
+            cover every variation or structure.
           </p>
           <button className="back" onClick={() => show('Credits')}>
             Credits and licenses <ArrowUpRight size={16} />

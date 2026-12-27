@@ -1,3 +1,5 @@
 # Verification
 
 Phase 0 ran tests/data.mjs and tests/browser.mjs on the production bundle. Baseline buffer, article, assembly and label assertions passed. Chromium exercised 20 nonempty canvas checks, camera controls, overlays, isolation, keyboard navigation, quiz completion and mobile workflow. A supplemental probe checked responses and video dialog with external playback mocked. No uncaught errors. GitHack delivery and media playback remain unverified. These tests cannot establish medical accuracy.
+
+Phase 1 reran npm run check, production build, browser.mjs and workspace.mjs. The 37 original asset digests, schemas, bookmark import, 28 FDI mapping keys, buffer and reference checks passed. Chromium passed index failure and retry, region navigation, evidence, responsive and original workflows. Axe on desktop and mobile initial views reported no violations of the selected WCAG 2.0/2.1 A/AA rules after labeling mobile Search. This does not establish WCAG conformance. npm audit found zero known vulnerabilities. Three.js exceeds Vite's 500 kB chunk advisory.

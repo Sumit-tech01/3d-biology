@@ -1,0 +1,276 @@
+{
+  "version": 1,
+  "files": {
+    "0.bin": {
+      "digest": "4d899b08b0f0e443f5a97267e7ff49eb05760719f2a88c5286918534ee5a59be",
+      "bytes": 13632175,
+      "expanded": 20873542
+    },
+    "0s.bin": {
+      "digest": "542702e7d31b91955e44d32fc5d7f5c466d6ae149be0b9900c4141f0e77357ce",
+      "bytes": 1089950,
+      "expanded": 1791424
+    },
+    "0s.json": {
+      "digest": "e7ad4d358d707f6d36cf13277fce52f99e4296320a9507bf63ccee4eb566dd28",
+      "bytes": 7725,
+      "expanded": 7725
+    },
+    "1.bin": {
+      "digest": "cf9e26194d911aca5f4edf04c87ef86a0944be527b00a8b7e95ec28ed446c159",
+      "bytes": 3846944,
+      "expanded": 5980096
+    },
+    "10.bin": {
+      "digest": "338e075de15e776d12380bc104c128e46f9e85f007359b96121c32ba80739a37",
+      "bytes": 829699,
+      "expanded": 1645804
+    },
+    "11.bin": {
+      "digest": "69b3a3661bd0a7b4d58cbe39f340faeebc6f5b58cb40cf1bacbfbe8b63717951",
+      "bytes": 483252,
+      "expanded": 875468
+    },
+    "12.bin": {
+      "digest": "c1e4b2aa4fc490ddc7c4355945485eeba549046818e437737b7417da25d668fa",
+      "bytes": 484025,
+      "expanded": 793658
+    },
+    "13.bin": {
+      "digest": "51bcb2cac4a6d1e928839cc9debc7b6b9f7999dde13977a92efd9549181ffbc3",
+      "bytes": 362333,
+      "expanded": 704888
+    },
+    "1s.bin": {
+      "digest": "3953cf4b141ac6de8be9592a93486eba7f713d82fe7448d4d867233287583f72",
+      "bytes": 541180,
+      "expanded": 922940
+    },
+    "1s.json": {
+      "digest": "68c3ed35f748b97de8851cc3abd453ddedc03a93cebb3552523c3a8988ee0bd2",
+      "bytes": 3173,
+      "expanded": 3173
+    },
+    "2.bin": {
+      "digest": "8e16f10f8d2344d4571983130680c3640928c5fa6e04f9d3ea54043510464c6c",
+      "bytes": 5889618,
+      "expanded": 12264222
+    },
+    "2s.bin": {
+      "digest": "a22149d729955897d099d319d35a8c54aff2eace4c4f565ef8f984c648d87966",
+      "bytes": 917256,
+      "expanded": 1877372
+    },
+    "2s.json": {
+      "digest": "b055fa6200d222c6db5918ae00fd44fbafb44a168e7e07b71c1bd9a0d5003ed7",
+      "bytes": 7777,
+      "expanded": 7777
+    },
+    "3.bin": {
+      "digest": "5399ff0802de8637dc824307179badeb8df1d68eb16216aac22b8f565b263628",
+      "bytes": 6763737,
+      "expanded": 12694682
+    },
+    "3s.bin": {
+      "digest": "75cde048dfa0af3798fc27be65d3381fbfd91bef97d8fd98b872071a34a058e6",
+      "bytes": 1759029,
+      "expanded": 3115494
+    },
+    "3s.json": {
+      "digest": "8a3e84213fcaeaa3582ca1bd85bb01164e7ab6144ff9208e1edb0d32bab8036d",
+      "bytes": 6831,
+      "expanded": 6831
+    },
+    "4.bin": {
+      "digest": "b3ac73b5864169e487c118ce9ac1cff06e024871f4d7e50ee818be2fbfd11f18",
+      "bytes": 1793349,
+      "expanded": 2599152
+    },
+    "5.bin": {
+      "digest": "ca7252757b00efd07ec88c855c05b512321c83bdb607969b76dc4966a33890d8",
+      "bytes": 2398412,
+      "expanded": 3588066
+    },
+    "6.bin": {
+      "digest": "9fc5d18855926cebfb518775cadedca71b8558cedb039ab6351cf048cc8823b7",
+      "bytes": 109832,
+      "expanded": 200248
+    },
+    "7.bin": {
+      "digest": "a1879f1838696d80a1178ae2ddfa6e607c2cb104ae1dfc04081cf0253d8a13d1",
+      "bytes": 435735,
+      "expanded": 1273844
+    },
+    "8.bin": {
+      "digest": "564fbd827bbc5d6d2c81f71f909c66b8760f4aa0df3f25a38ef81faf4d3e496f",
+      "bytes": 70132,
+      "expanded": 113672
+    },
+    "9.bin": {
+      "digest": "3c017ce1742974b427e8fcdd22afdef405f1f2f4ad6e94ec1d3cc4d33aa0b114",
+      "bytes": 108838,
+      "expanded": 195746
+    },
+    "a0.bin": {
+      "digest": "5f93a6c6292848a5779d1659510d9e6111840eda768ef0ef922f574b79e952ac",
+      "bytes": 264410,
+      "expanded": 1624516
+    },
+    "a1.bin": {
+      "digest": "a7e5043f5d81ee376bd909e3d1156b3e0df359d0433ace4811766c117df4cccc",
+      "bytes": 222015,
+      "expanded": 2464546
+    },
+    "a10.bin": {
+      "digest": "b8f381609981ecf7689791aeae143705af413470d41f11189bcdb132b08eaa0a",
+      "bytes": 100229,
+      "expanded": 742400
+    },
+    "a11.bin": {
+      "digest": "fd0bb96390a7a07b11c09f63914a4b32dc76dd04efed80ce9cf136aa9be7e440",
+      "bytes": 36,
+      "expanded": 2
+    },
+    "a12.bin": {
+      "digest": "c8ef38b5d0e23c9bebd9275bdcb4c1eb32f430bb42b795347c862cb63bf64767",
+      "bytes": 14746,
+      "expanded": 168032
+    },
+    "a13.bin": {
+      "digest": "ff770152e3295c3a84e9d08de337901b6c3bf5eff8e161981ceaf3a736044427",
+      "bytes": 115480,
+      "expanded": 714027
+    },
+    "a2.bin": {
+      "digest": "a11086d5c4f3b4dec74932ed48b3a3d818ff8eb7e0cfadfd091ad859d5d6a720",
+      "bytes": 192573,
+      "expanded": 1058898
+    },
+    "a3.bin": {
+      "digest": "6cea180722fe7b9ec92c18bf26f6f89b71fc5be6a35ecb112d9b75e7c9f64e62",
+      "bytes": 382887,
+      "expanded": 2147463
+    },
+    "a4.bin": {
+      "digest": "b07f2414da9ecc1aa3d80bdabf508e0c011b82ab0795cacff35e6d8f278dae46",
+      "bytes": 44423,
+      "expanded": 191887
+    },
+    "a5.bin": {
+      "digest": "c952681ee91f857e448c77364da6dd9aefbf0ccbb31ee16a73d098408bdeb405",
+      "bytes": 93253,
+      "expanded": 345567
+    },
+    "a6.bin": {
+      "digest": "cc91d483eb2405f74f85934ffd8df2046e06793941e05a3080e712d007754875",
+      "bytes": 25067,
+      "expanded": 122174
+    },
+    "a7.bin": {
+      "digest": "7703240f2de09364875295be6c992c516b3a68457f5f1033875edea891a974c1",
+      "bytes": 32774,
+      "expanded": 122684
+    },
+    "a8.bin": {
+      "digest": "9bcfa571d7045db1078445be3c6130544c4bc255856876758fce03b8facbeded",
+      "bytes": 26053,
+      "expanded": 104057
+    },
+    "a9.bin": {
+      "digest": "2cfc220ba9216eba69c2bae2cc3ab58da97b1d5bacb51d008d37e0327be49316",
+      "bytes": 28229,
+      "expanded": 128157
+    },
+    "index.json": {
+      "digest": "9b931c15e822704fb1cfbefca93f335c160f9e04d7d7bd580f091b01cc4cbf97",
+      "bytes": 245530,
+      "expanded": 245530
+    }
+  },
+  "coverage": [
+    {
+      "meshes": 669,
+      "linked": 601,
+      "missingRegion": 9,
+      "triangles": 2083325
+    },
+    {
+      "meshes": 271,
+      "linked": 271,
+      "missingRegion": 0,
+      "triangles": 597504
+    },
+    {
+      "meshes": 673,
+      "linked": 571,
+      "missingRegion": 11,
+      "triangles": 1218217
+    },
+    {
+      "meshes": 578,
+      "linked": 499,
+      "missingRegion": 30,
+      "triangles": 1258651
+    },
+    {
+      "meshes": 39,
+      "linked": 38,
+      "missingRegion": 4,
+      "triangles": 258912
+    },
+    {
+      "meshes": 47,
+      "linked": 44,
+      "missingRegion": 17,
+      "triangles": 358131
+    },
+    {
+      "meshes": 8,
+      "linked": 8,
+      "missingRegion": 0,
+      "triangles": 19980
+    },
+    {
+      "meshes": 158,
+      "linked": 109,
+      "missingRegion": 40,
+      "triangles": 126338
+    },
+    {
+      "meshes": 10,
+      "linked": 8,
+      "missingRegion": 8,
+      "triangles": 11308
+    },
+    {
+      "meshes": 14,
+      "linked": 14,
+      "missingRegion": 0,
+      "triangles": 19523
+    },
+    {
+      "meshes": 409,
+      "linked": 321,
+      "missingRegion": 1,
+      "triangles": 159930
+    },
+    {
+      "meshes": 19,
+      "linked": 0,
+      "missingRegion": 0,
+      "triangles": 86902
+    },
+    {
+      "meshes": 21,
+      "linked": 12,
+      "missingRegion": 0,
+      "triangles": 77835
+    },
+    {
+      "meshes": 256,
+      "linked": 187,
+      "missingRegion": 10,
+      "triangles": 65964
+    }
+  ]
+}

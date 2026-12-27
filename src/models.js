@@ -1,58 +1,31 @@
 import * as T from 'three';
 import assemblies from './assemblies.json';
 const cache = new Map();
-async function read(path) {
-  const res = await fetch(import.meta.env.BASE_URL + 'data/' + path);
-  if (!res.ok) throw Error('Unavailable asset ' + path);
-  return res;
-}
+import { catalog } from './atlas/catalog';
+import { checkedAsset } from './atlas/assets';
+const read = (path) => checkedAsset(path, import.meta.env.BASE_URL);
 export async function inflate(path) {
   const stream = (await read(path)).body.pipeThrough(
     new DecompressionStream('gzip'),
   );
   return new Response(stream);
 }
-export const index = read('index.json')
-  .then((r) => r.json())
-  .then((groups) =>
-    groups.map((rows, s) =>
-      rows.map(([id, n, m, palette, region, nearby], i) => ({
-        id,
-        n,
-        m,
-        palette,
-        region,
-        nearby,
-        i,
-        s,
-        key: s + ':' + i,
-        name: id
-          .replace(/\.(l|r)$/, '')
-          .trim()
-          .replace(/^\((.*)\)$/, '$1')
-          .replaceAll('*', '')
-          .replace(/\s+\d+$/g, s === 11 ? '' : '$&'),
-        side: id.endsWith('.r') ? 'Right' : id.endsWith('.l') ? 'Left' : '',
-      })),
-    ),
-  )
-  .then((groups) => {
-    for (const [s, name, members] of assemblies)
-      groups[s].push({
-        s,
-        name,
-        id: name,
-        key: s + ':' + groups[s].length,
-        members,
-      });
-    return groups;
-  });
+let index;
+export function loadCatalog() {
+  return (index ??= read('index.json')
+    .then((r) => r.json())
+    .then((rows) => catalog(rows, assemblies))
+    .catch((e) => {
+      index = null;
+      throw e;
+    }));
+}
 async function decode(s, low) {
   const path = s + (low ? 's' : '');
   const [buf, counts, groups] = await Promise.all([
     inflate(path + '.bin').then((r) => r.arrayBuffer()),
     low ? read(path + '.json').then((r) => r.json()) : null,
-    index,
+    loadCatalog(),
   ]);
   let offset = 0;
   const result = groups[s]
@@ -79,7 +52,11 @@ export function dataFor(s, low = false) {
         throw e;
       }),
     );
-  return cache.get(key);
+  const result = cache.get(key);
+  cache.delete(key);
+  cache.set(key, result);
+  while (cache.size > 8) cache.delete(cache.keys().next().value);
+  return result;
 }
 const mask =
   /fascia|sheath|Palmar aponeurosis|Pubic hairs|^Pleura$|omentum|mesocolon|segment of liver|^Bursa| bursa|^Transversalis|^Investing/i;
@@ -119,13 +96,6 @@ export function assemble(parts, female, only) {
         // Smooth the pelvic surface in the regional map.
         const limit = 0.053 + Math.min(0.04, Math.abs(x) * 0.38);
         z = Math.min(z, limit);
-      }
-      if (female && item.s !== 12) {
-        x *=
-          1 +
-          0.12 * Math.exp(-(((y - 0.855) / 0.16) ** 2)) -
-          0.12 * Math.exp(-(((y - 1.32) / 0.26) ** 2));
-        z *= 1 - 0.085 * Math.exp(-(((y - 1.2) / 0.3) ** 2));
       }
       xyz[p * 3] = x;
       xyz[p * 3 + 1] = y;

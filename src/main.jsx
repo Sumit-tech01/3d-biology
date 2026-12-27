@@ -32,11 +32,14 @@ import {
 import '@fontsource-variable/inter';
 import './style.css';
 import { systems } from './lessons';
-import { index, shared } from './models';
+import { loadCatalog, shared } from './models';
 import Viewer from './Viewer';
 import { Guide, Icon, Tool } from './Guide';
 import Dialogs from './Dialogs';
 
+import { migrate, systemKey } from './atlas/catalog';
+import { Regions } from './atlas/Regions';
+import './workspace.css';
 const nav = [
   ['Explorer', Box],
   ['Library', BookOpen],
@@ -44,9 +47,9 @@ const nav = [
   ['Saved', Bookmark],
 ];
 const small = () => matchMedia('(max-width: 960px)').matches;
-function App() {
-  const [groups, setGroups] = useState([]),
-    [system, setSystem] = useState(0),
+function App({ groups }) {
+  const [regions, setRegions] = useState(false);
+  const [system, setSystem] = useState(0),
     [layers, setLayers] = useState([]),
     [sex, setSex] = useState('Male');
   const [part, setPart] = useState(null),
@@ -61,14 +64,16 @@ function App() {
     [menu, showMenu] = useState(false);
   const [saved, setSaved] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem('anatomia-saved')) || [];
+      return migrate(
+        JSON.parse(localStorage.getItem('anatomia-saved')),
+        groups,
+      );
     } catch {
       return [];
     }
   });
   const controls = useRef();
   useEffect(() => {
-    index.then(setGroups);
     const m = matchMedia('(max-width: 960px)');
     const change = () => {
       setLeft(!small());
@@ -91,7 +96,7 @@ function App() {
       if (
         (e.key === '/' ||
           ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k')) &&
-        e.target.tagName !== 'INPUT'
+        !['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)
       ) {
         e.preventDefault();
         show('Search');
@@ -130,7 +135,7 @@ function App() {
   }
   const list = [0, 1, 2, 3, 4, 5, 6, 7, 8, sex === 'Male' ? 9 : 12, 10, 13, 11];
   const s = part?.s ?? system;
-  const bookmark = part?.key ?? String(system);
+  const bookmark = part?.key ?? systemKey(system);
   const marked = saved.includes(bookmark);
   function save() {
     const next = marked
@@ -141,8 +146,9 @@ function App() {
       localStorage.setItem('anatomia-saved', JSON.stringify(next));
     } catch {}
   }
+  const separate = (n) => [11, 12].includes(n) || [11, 12].includes(system);
   function overlay(n) {
-    if (n === 11 || system === 11) {
+    if (separate(n)) {
       go(systems[n]);
       return;
     }
@@ -202,7 +208,7 @@ function App() {
           }}
         >
           <img src={import.meta.env.BASE_URL + 'mark.svg'} alt="" />
-          Anatomia
+          Anatomia <span className="infinity">∞</span>
         </button>
         <nav>
           {nav.map(([label, I], i) => (
@@ -216,7 +222,11 @@ function App() {
             </button>
           ))}
         </nav>
-        <button className="search" onClick={() => show('Search')}>
+        <button
+          aria-label="Search anatomy..."
+          className="search"
+          onClick={() => show('Search')}
+        >
           <Search />
           <span>Search anatomy...</span>
           <kbd>/</kbd>
@@ -264,50 +274,78 @@ function App() {
             <aside className="panel systems">
               <div className="line">
                 <Layers className="layer" />
-                <h2>Body Systems</h2>
+                <div className="browseSwitch">
+                  <button
+                    aria-pressed={!regions}
+                    onClick={() => setRegions(false)}
+                  >
+                    Systems
+                  </button>
+                  <button
+                    aria-pressed={regions}
+                    onClick={() => setRegions(true)}
+                  >
+                    Regions
+                  </button>
+                </div>
                 <Tool title="Collapse systems" onClick={() => setLeft(false)}>
                   <PanelLeftClose />
                 </Tool>
               </div>
-              <div className="systemScroll">
-                {list.map((n) => {
-                  const active = system === n,
-                    visible = active || layers.includes(n),
-                    a = systems[n];
-                  return (
-                    <div
-                      key={n}
-                      className={
-                        'system ' +
-                        (active ? 'current' : '') +
-                        (n === 11 ? ' cell' : '')
-                      }
-                    >
-                      <button onClick={() => go(a)}>
-                        <Icon s={n} />
-                        {a.name}
-                      </button>
-                      {n === 11 ? (
-                        <Tool title="Explore cell" onClick={() => go(a)}>
-                          <ChevronRight />
-                        </Tool>
-                      ) : (
-                        <Tool
-                          title={
-                            active && !layers.length
-                              ? 'Show only ' + a.name
-                              : (visible ? 'Hide ' : 'Overlay ') + a.name
-                          }
-                          onClick={() => overlay(n)}
-                          className={visible ? 'blue' : ''}
-                        >
-                          {visible ? <Eye /> : <EyeOff />}
-                        </Tool>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+              {regions ? (
+                <Regions
+                  groups={groups.map((group) =>
+                    group.filter((x) => sex !== 'Female' || shared(x)),
+                  )}
+                  go={go}
+                  female={sex === 'Female'}
+                />
+              ) : (
+                <div className="systemScroll">
+                  {list.map((n) => {
+                    const active = system === n,
+                      visible = active || layers.includes(n),
+                      a = systems[n];
+                    return (
+                      <div
+                        key={n}
+                        className={
+                          'system ' +
+                          (active ? 'current' : '') +
+                          (n === 11 ? ' cell' : '')
+                        }
+                      >
+                        <button onClick={() => go(a)}>
+                          <Icon s={n} />
+                          {a.name}
+                        </button>
+                        {separate(n) ? (
+                          <Tool
+                            title={
+                              n === 11 ? 'Explore cell' : 'Explore ' + a.name
+                            }
+                            onClick={() => go(a)}
+                          >
+                            <ChevronRight />
+                          </Tool>
+                        ) : (
+                          <Tool
+                            title={
+                              active && !layers.length
+                                ? 'Show only ' + a.name
+                                : (visible ? 'Hide ' : 'Overlay ') + a.name
+                            }
+                            onClick={() => overlay(n)}
+                            className={visible ? 'blue' : ''}
+                          >
+                            {visible ? <Eye /> : <EyeOff />}
+                          </Tool>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
             </aside>
           ) : (
             <Tool
@@ -332,12 +370,31 @@ function App() {
                 <button
                   key={name}
                   className={name === sex ? 'on' : ''}
+                  aria-pressed={name === sex}
                   onClick={() => switchSex(name)}
                 >
                   <I />
                   {name}
                 </button>
               ))}
+            </div>
+          )}
+          {!full && (
+            <div className="datasetBadge">
+              <span>
+                {system === 11
+                  ? 'Cell · Schematic'
+                  : system === 12
+                    ? 'Female · HRA'
+                    : system === 9
+                      ? 'Male · Atlas'
+                      : sex === 'Female'
+                        ? 'Shared model'
+                        : only
+                          ? 'Structure'
+                          : 'Gross anatomy'}
+              </span>
+              <button onClick={() => show('Coverage')}>View coverage</button>
             </div>
           )}
           <Viewer
@@ -455,4 +512,46 @@ function App() {
     </>
   );
 }
-createRoot(document.querySelector('#root')).render(<App />);
+function Bootstrap() {
+  const [data, set] = useState(null),
+    [attempt, retry] = useState(0),
+    [error, fail] = useState('');
+  useEffect(() => {
+    let active = true;
+    loadCatalog()
+      .then((groups) => {
+        if (active) set(groups);
+      })
+      .catch((e) => {
+        if (active)
+          fail(
+            e.message.includes('HTTPS')
+              ? e.message
+              : 'Atlas data is unavailable or failed verification.',
+          );
+      });
+    return () => {
+      active = false;
+    };
+  }, [attempt]);
+  if (data) return <App groups={data} />;
+  return (
+    <main className="boot">
+      <img width="52" alt="" src={import.meta.env.BASE_URL + 'mark.svg'} />
+      <h2>Anatomia</h2>
+      <p role="status">{error || 'Opening the atlas…'}</p>
+      {error && (
+        <button
+          className="primary"
+          onClick={() => {
+            fail('');
+            retry(attempt + 1);
+          }}
+        >
+          Retry
+        </button>
+      )}
+    </main>
+  );
+}
+createRoot(document.querySelector('#root')).render(<Bootstrap />);

@@ -9,3 +9,5 @@
 | Cell and organelles | Enlarged explanatory schematic |
 
 No baseline microscopy, specialized cell atlas, clinical imaging, physiology simulations, pathology, molecular data, embryology, official curricula, AI or faculty service.
+
+The new workspace supports Systems and Regions, stable device bookmarks and a coverage table. The Sources tab shows local IDs, rights caveats and review state. Both modes use shared base proportions. A heuristic filters some male-specific records. HRA and cell geometry cannot overlay unrelated coordinate frames.

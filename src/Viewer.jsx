@@ -216,7 +216,7 @@ function engine(el, props) {
                 'Tibialis anterior': [-0.099, 0.292],
               }[label];
               if (a) {
-                anchor.x = a[0] * (p.sex === 'Female' && a[1] > 1.15 ? 0.9 : 1);
+                anchor.x = a[0];
                 anchor.y = a[1];
               }
             }
