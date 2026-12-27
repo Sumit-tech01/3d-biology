@@ -20,3 +20,7 @@ The index includes 3,172 distinct source names, 6,342,520 triangles and 35 addit
 | Surface regions |256|0|187|
 
 There is no independent whole female scan, complete appendage microanatomy, pediatric model, developmental sequence, patient imaging or verified pathology. The 28 permanent teeth have no primary set, third molars or internal tissues. No exhaustive reference set or independent clinical sign-off is available.
+
+## Cross-scale additions
+
+Two microscopy specimen records supply 16 mouse kidney planes and one grayscale human cell field. These are independent scientific datasets. The 28 mapped permanent tooth surfaces reuse existing skeletal rows. The BioScale route connects representations for study. It has no matched renal cell or molecule. No new unique human structure count is claimed.

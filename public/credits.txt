@@ -64,3 +64,17 @@ https://openstax.org/details/books/anatomy-and-physiology-2e
 The cell is an original explanatory schematic. Navigation illustrations and the
 muscle lesson cover were generated for the interface and are not specimens.
 Videos are external YouTube resources hosted by their respective creators.
+
+MICROSCOPY
+Source records and licensing metadata
+https://github.com/scikit-image/scikit-image/blob/v0.24.0/skimage/data/_fetchers.py
+Checksums and original data links
+https://github.com/scikit-image/scikit-image/blob/v0.24.0/skimage/data/_registry.py
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+
+Mouse kidney, Genevieve Buckley, Monash Micro Imaging (2018), CC0.
+Nikon C1 confocal fluorescence. RGB display maps 605, 515 and 450 nm.
+Human cells undergoing mitosis, David Root, CC0. Moffat et al. (2006)
+https://doi.org/10.1016/j.cell.2006.01.040
+Both datasets retain the numerical samples, repacked by optical plane.
+Display gain and digital zoom do not change source measurements.

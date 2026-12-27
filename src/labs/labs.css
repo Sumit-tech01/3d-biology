@@ -1,0 +1,270 @@
+.labs .guideBody {
+  padding-bottom: 18px;
+}
+.labs .guideBody p,
+.microscope p {
+  font-size: 13px;
+  line-height: 1.58;
+  margin: 7px 0 12px;
+}
+.labLink {
+  font-size: 13px;
+  font-weight: 560;
+  color: var(--blue);
+  display: flex;
+  text-align: left;
+  justify-content: flex-start;
+  min-height: 30px;
+}
+.labLink:hover {
+  text-decoration: underline;
+}
+.scalePath {
+  margin: 12px 0 18px;
+  position: relative;
+  isolation: isolate;
+}
+.scalePath:before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 26px;
+  bottom: 26px;
+  left: 20px;
+  width: 1px;
+  background: #bdd2f1;
+}
+.scalePath button,
+.slideChoice {
+  display: flex;
+  width: 100%;
+  gap: 12px;
+  text-align: left;
+  font-size: 14px;
+  padding: 9px 7px;
+  border-radius: 10px;
+  font-weight: 570;
+  line-height: 1.5;
+}
+.slideChoice {
+  padding: 16px 6px;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+.slideChoice > svg:first-child {
+  color: var(--blue);
+  width: 25px;
+  height: 25px;
+}
+.scalePath span,
+.slideChoice span {
+  flex: 1;
+}
+.scalePath small,
+.slideChoice small {
+  display: block;
+  font-weight: 480;
+  font-size: 12px;
+  margin: 0;
+}
+.scalePath b {
+  background: white;
+  border: 1px solid #c4d6f2;
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--blue);
+  font-size: 12px;
+}
+.scalePath [aria-pressed='true'],
+.scalePath button:hover,
+.slideChoice:hover {
+  background: var(--wash);
+}
+.scalePath [aria-pressed='true'] b,
+.arch [aria-pressed='true'] {
+  background: var(--blue);
+  color: white;
+}
+.archNames {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 18px;
+}
+.arch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.arch > div:first-child {
+  grid-column: 1/-1;
+  font-size: 13px;
+  font-weight: 610;
+  text-align: center;
+}
+.quadrant {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  justify-content: flex-start;
+}
+.quadrant:nth-child(2) {
+  justify-content: flex-end;
+}
+.arch button {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 0;
+  border-radius: 9px;
+  width: calc(25% - 3px);
+  background: var(--wash);
+  color: #144da7;
+}
+.arch button:hover {
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+.tooth {
+  margin: 14px 0;
+  background: #f5f9ff;
+  border-radius: 10px;
+  padding: 13px;
+}
+.tooth small,
+.scopeControls small {
+  display: block;
+  color: #1355b4;
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 5px;
+}
+.microscope {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 22px;
+}
+.field {
+  position: relative;
+  background: #0a1527;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.field canvas {
+  width: 100%;
+  display: block;
+  touch-action: none;
+  cursor: move;
+  image-rendering: pixelated;
+}
+.field:focus-within {
+  outline: 3px solid var(--blue);
+  outline-offset: 1px;
+}
+.planeStatus {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: white;
+}
+.planeStatus button {
+  color: white;
+  text-decoration: underline;
+}
+.scaleBar {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  white-space: nowrap;
+  color: white;
+  font-size: 13px;
+  text-shadow: 0 0 3px black;
+  background: #06112b9c;
+  border-bottom: 3px solid white;
+  text-align: center;
+  padding-bottom: 4px;
+  pointer-events: none;
+}
+.slideCredit {
+  font-size: 12px;
+  margin: 12px 0 3px;
+  color: var(--muted);
+}
+.scopeControls h3 {
+  font-size: 19px;
+}
+.scopeControls label {
+  font-size: 13px;
+  margin: 12px 0 7px;
+}
+.scopeControls .primary {
+  width: 100%;
+  margin-top: 10px;
+}
+.channels {
+  display: flex;
+  gap: 4px;
+}
+.channels button {
+  border: 1px solid #c9d7eb;
+  border-radius: 7px;
+  flex: 1;
+  padding: 8px 0;
+  gap: 4px;
+  font-weight: 560;
+  font-size: 12px;
+}
+.channels i {
+  border-radius: 50%;
+  background: #c33940;
+  width: 8px;
+  height: 8px;
+}
+.channels button:nth-child(2) i {
+  background: #138657;
+}
+.channels button:nth-child(3) i {
+  background: #2857cf;
+}
+.channels [aria-pressed='true'] {
+  background: #edf4ff;
+  border-color: #829bc4;
+}
+.channels [aria-pressed='false'] {
+  text-decoration: line-through;
+}
+@media (max-width: 735px) {
+  .microscope {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .microscope .field {
+    max-width: 370px;
+    margin: auto;
+  }
+}
+@media (min-width: 961px) and (max-width: 1180px) {
+  header nav {
+    margin-left: 4px;
+    gap: 14px;
+  }
+  header nav button {
+    font-size: 13px;
+  }
+  header .search {
+    width: 40px;
+    padding: 0;
+    background: none;
+    border: none;
+  }
+  header .search span,
+  header .search kbd {
+    display: none;
+  }
+}

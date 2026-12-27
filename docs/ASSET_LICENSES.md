@@ -7,3 +7,5 @@ Keep public/credits.txt with any authorized copy. Commercial redistribution rema
 - [HRA v1.2](https://github.com/hubmapconsortium/hra-kg/tree/main/digital-objects/ref-organ) by Kristen Browne and Heidi Schlehlein, 2024. Checked metadata for uterus, left and right uterine tubes and ovaries. Five DOIs in credits declare CC BY 4.0. Geometry is adapted.
 - Original schematic and decorative generated graphics have no stated external reuse license. OpenStax and YouTube are external references. No video redistribution.
 - Inter OFL, Lucide ISC with upstream icon notices, React, Three and Zod MIT. Keep their notices. Project license remains UNLICENSED.
+
+Microscopy uses two CC0 source records from scikit-image v0.24.0. Their copyright and acquisition notes match the pinned registry. CC0 allows copying and transformation. See SCIENTIFIC_DATA_SOURCES and credits for the primary records, authors, wavelength mapping and source digests. No patient identifiers are included.

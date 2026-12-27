@@ -11,3 +11,7 @@ Updated package.json, lockfile, README, tsconfig, pipeline/manifest.mjs, src/atl
 ## Phases 2 and 4 · renderer and notebook slice
 
 Changed package.json, README, src/{main,Viewer,models,software}, src/studio/{scene,Studio,studio.css}, tests/{workspace,software,scene}.mjs and docs/{ARCHITECTURE,FEATURE_MATRIX,TEST_REPORT,PROGRESS}. Open the scissors, choose a section and save it in Notebook. Reload to restore it. Existing lower-detail overviews and high-detail isolation remain. Progressive streaming, calibrated measurement, annotations, undo and guided dissections are outstanding. Phase 3 needs licensed new anatomy and correspondence evidence. Next use the existing permanent teeth and separate comparative specimens for teaching.
+
+## Phases 5–7 · learning labs slice
+
+Changed src/main.jsx, src/labs/{Labs,Microscope,specimens,labs.css}, src/atlas/manifest.json, pipeline/microscopy.py, public/credits.txt, 17 compressed public/data specimen planes, package.json, tests/{labs,specimens}.mjs and scientific, feature, coverage, performance, test and progress reports. Labs → BioScale → Left kidney → Mouse kidney slide connects the separate references. Dental → FDI 11 isolates the upper right central incisor surface. The new browser tests passed on desktop and mobile. Next steps include static delivery checks, then verified human tissues, registered geometry, molecular records and specialist review. The remainder of the roadmap is open.

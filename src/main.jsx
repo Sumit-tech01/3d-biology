@@ -21,6 +21,7 @@ import {
   Minimize,
   Tags,
   Scissors,
+  Microscope as Scope,
   PanelLeftClose,
   PanelLeftOpen,
   ArrowUpRight,
@@ -36,7 +37,9 @@ import { systems } from './lessons';
 import { loadCatalog, shared } from './models';
 import Viewer from './Viewer';
 import { Guide, Icon, Tool } from './Guide';
-import Dialogs from './Dialogs';
+import Dialogs, { Dialog } from './Dialogs';
+import { Labs } from './labs/Labs';
+import { Microscope } from './labs/Microscope';
 
 import { Studio } from './studio/Studio';
 import { initial, resolveScene, standalone } from './studio/scene';
@@ -46,15 +49,31 @@ import './workspace.css';
 const nav = [
   ['Explorer', Box],
   ['Library', BookOpen],
+  ['Labs', Scope],
   ['Quizzes', GraduationCap],
   ['Saved', Bookmark],
 ];
 const small = () => matchMedia('(max-width: 960px)').matches;
 function App({ groups }) {
+  const [lab, setLab] = useState(null),
+    [slide, inspect] = useState(null);
+  function openLab(topic) {
+    setLab(topic);
+    setStudio(false);
+    setRight(true);
+    setFull(false);
+    if (small()) setLeft(false);
+  }
+  function study(s, id) {
+    const item = id ? groups[s].find((a) => a.id === id) : systems[s];
+    go(item);
+    openLab(lab || 'BioScale');
+  }
   const [display, change] = useState(initial),
     [studio, setStudio] = useState(false),
     [restoreCamera, restore] = useState(null);
   function clearScene() {
+    setLab(null);
     change({ ...initial, quality: display.quality });
     setStudio(false);
     restore(null);
@@ -95,7 +114,7 @@ function App({ groups }) {
   }, []);
   useEffect(() => {
     function key(e) {
-      if (modal) return;
+      if (modal || slide) return;
       if (e.key === 'Escape') {
         setFull(false);
         showMenu(false);
@@ -115,7 +134,7 @@ function App({ groups }) {
     }
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
-  }, [modal]);
+  }, [modal, slide]);
   function choose(a, focus = false) {
     setTab('Overview');
     setPart(a);
@@ -192,6 +211,7 @@ function App({ groups }) {
     }
   }
   function openStudio() {
+    setLab(null);
     setRight(true);
     setFull(false);
     setStudio(true);
@@ -252,7 +272,13 @@ function App({ groups }) {
   );
   const navigate = (name) => {
     showMenu(false);
+    if (name === 'Labs') {
+      openLab(lab || 'BioScale');
+      return;
+    }
     if (name === 'Explorer') {
+      setLab(null);
+      setStudio(false);
       show(null);
       setFull(false);
       controls.current?.reset();
@@ -275,7 +301,7 @@ function App({ groups }) {
           {nav.map(([label, I], i) => (
             <button
               onClick={() => navigate(label)}
-              className={!i ? 'active' : ''}
+              className={(lab ? label === 'Labs' : !i) ? 'active' : ''}
               key={label}
             >
               <I />
@@ -546,7 +572,19 @@ function App({ groups }) {
         </div>
         {!full &&
           (right ? (
-            studio ? (
+            lab ? (
+              <Labs
+                {...{ groups, system, part, inspect }}
+                topic={lab}
+                set={setLab}
+                view={study}
+                guide={() => setLab(null)}
+                close={() => {
+                  setRight(false);
+                  setLab(null);
+                }}
+              />
+            ) : studio ? (
               tools
             ) : (
               guide
@@ -581,6 +619,18 @@ function App({ groups }) {
           </>
         )}
       </main>
+      {slide && (
+        <Dialog title="Virtual microscope" wide close={() => inspect(null)}>
+          <Microscope
+            id={slide}
+            open={() => {
+              inspect(null);
+              if (slide === 'renal') study(6, 'Kidney.l');
+              else study(11);
+            }}
+          />
+        </Dialog>
+      )}
       {modal && (
         <Dialogs
           key={modal.s ?? modal}
