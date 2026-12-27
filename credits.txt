@@ -1,0 +1,66 @@
+ANATOMIA — Educational anatomy atlas
+====================================
+
+The anatomical models and definitions have their own reuse terms, independent
+of the application source. For noncommercial educational use. Review all
+upstream terms before distribution or commercial use. Authors of the source
+material do not endorse this application. Medical accuracy is not guaranteed.
+
+Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0
+https://github.com/Z-Anatomy/Models-of-human-anatomy
+https://creativecommons.org/licenses/by-sa/4.0/
+Source archive Z-Anatomy.zip (Startup.blend). Upstream license reference:
+https://github.com/Z-Anatomy/Models-of-human-anatomy/blob/master/License.txt
+
+BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan
+Kousaku Okubo, original BodyParts3D model
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html
+https://creativecommons.org/licenses/by-sa/2.1/jp/
+
+Adaptations here include selection, regrouping, tessellation, mesh reduction,
+material and lighting changes, selective cutaways, proportion adjustments and
+conversion to a compressed web format. Z-Anatomy model adaptations are shared
+under CC BY-SA 4.0 subject to the third-party exceptions below.
+
+Gauthier Kervyn (design, 3D, anatomy), Marcin Zielinski (Blender add-on).
+Upstream credits for additional reference and incorporated models:
+- "Brainder" and "White matter", University of Washington
+- "Cranial Nerves and Foramina", University of Dundee, CAHID, CC BY 4.0
+- "Anatomy of the Inner Ear", University of Dundee School of Medicine,
+  CC BY-NC-SA 4.0 (not all ear components are included in this atlas)
+- "Kidney", Lissie Cowley, CC BY-NC 4.0
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+https://creativecommons.org/licenses/by-nc/4.0/
+
+Definitions from Z-Anatomy and Wikipedia contributors, CC BY-SA 3.0
+https://creativecommons.org/licenses/by-sa/3.0/
+The Sources tab links to the referenced Wikipedia articles where provided.
+See the page history at each article for author information. Extracted entries
+have been reformatted, abridged and sometimes associated with related structures.
+Adapted entries are shared under CC BY-SA 4.0. The original atlas notes possible
+errors due to automatic translation. Entries are historical and may be incomplete.
+
+HUMAN REFERENCE ATLAS
+Female uterus, uterine tubes and ovarian geometry, adapted from the
+HuBMAP CCF 3D Reference Object Library by Kristen Browne, Heidi Schlehlein,
+Bruce W. Herr II, Ellen Quardokus, Andreas Bueckle and Katy Börner (2024).
+https://humanatlas.io/3d-reference-library
+Visible Human Dataset, National Library of Medicine. Funded by NIH.
+Kristen Browne and Heidi Schlehlein, 2024, 3D Reference Organs, CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+Uterus               https://doi.org/10.48539/HBM627.VTKD.892
+Ovary, left          https://doi.org/10.48539/HBM435.VRCV.874
+Ovary, right         https://doi.org/10.48539/HBM989.WLXK.895
+Fallopian tube, left https://doi.org/10.48539/HBM529.KBQT.896
+Fallopian tube, right https://doi.org/10.48539/HBM952.XJJV.857
+Source files from the v1.2 folders in
+https://github.com/hubmapconsortium/hra-kg/tree/main/digital-objects/ref-organ
+Changes include transforms, material changes, regrouping and format conversion.
+
+STUDY MATERIALS
+System readings reference OpenStax Anatomy and Physiology 2e.
+https://openstax.org/details/books/anatomy-and-physiology-2e
+The cell is an original explanatory schematic. Navigation illustrations and the
+muscle lesson cover were generated for the interface and are not specimens.
+Videos are external YouTube resources hosted by their respective creators.
