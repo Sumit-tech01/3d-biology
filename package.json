@@ -1,12 +1,15 @@
 {
   "name": "3d-biology",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Anatomia — interactive 3D human anatomy atlas",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node tests/data.mjs && npm run build && node tests/browser.mjs"
+    "test": "npm run check && npm run build && node tests/links.mjs && node tests/browser.mjs && node tests/workspace.mjs && node tests/software.mjs && node tests/labs.mjs && node tests/infinity.mjs",
+    "check": "tsc --noEmit && node pipeline/manifest.mjs && node pipeline/coverage.mjs && node tests/data.mjs && node tests/catalog.mjs && node tests/scene.mjs && node tests/specimens.mjs && node pipeline/molecules.mjs && node pipeline/references.mjs && node tests/volume.mjs",
+    "standalone": "node pipeline/standalone.mjs",
+    "test:offline": "npm run standalone && node tests/offline.mjs"
   },
   "repository": {
     "type": "git",
@@ -22,15 +25,22 @@
   "homepage": "https://github.com/Sumit-tech01/3d-biology#readme",
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.1",
+    "3dmol": "3.0.0",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "three": "^0.188.0"
+    "three": "^0.188.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
     "playwright": "^1.66.1",
     "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
     "vite": "^8.4.6"
   }
 }

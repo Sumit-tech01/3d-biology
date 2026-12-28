@@ -64,3 +64,178 @@ https://openstax.org/details/books/anatomy-and-physiology-2e
 The cell is an original explanatory schematic. Navigation illustrations and the
 muscle lesson cover were generated for the interface and are not specimens.
 Videos are external YouTube resources hosted by their respective creators.
+
+MICROSCOPY
+Source records and licensing metadata
+https://github.com/scikit-image/scikit-image/blob/v0.24.0/skimage/data/_fetchers.py
+Checksums and original data links
+https://github.com/scikit-image/scikit-image/blob/v0.24.0/skimage/data/_registry.py
+CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+
+Mouse kidney, Genevieve Buckley, Monash Micro Imaging (2018), CC0.
+Nikon C1 confocal fluorescence. RGB display maps 605, 515 and 450 nm.
+Human cells undergoing mitosis, David Root, CC0. Moffat et al. (2006)
+https://doi.org/10.1016/j.cell.2006.01.040
+Both datasets retain the numerical samples, repacked by optical plane.
+Display gain and digital zoom do not change source measurements.
+
+Molecular Lab
+Worldwide Protein Data Bank coordinate records. CC0 1.0.
+https://www.wwpdb.org/about/usage-policies
+4HHB, G. Fermi, M. F. Perutz, B. Shaanan and R. Fourme (1984).
+https://www.rcsb.org/structure/4HHB
+1EHZ, H. Shi and P. B. Moore (2000).
+https://www.rcsb.org/structure/1EHZ
+1BNA, H. R. Drew et al. (1981).
+https://www.rcsb.org/structure/1BNA
+No coordinate edits. 1BNA losslessly compressed. Visualization by 3Dmol.js.
+Rego and Koes, Bioinformatics (2015), https://doi.org/10.1093/bioinformatics/btu829
+
+3Dmol.js incorporates code from GLmol, Three.js, and jQuery and
+is licensed under a BSD-3-Clause license.
+
+* 3Dmol.js
+	Copyright (c) 2014, University of Pittsburgh and contributors
+	All rights reserved.
+
+	Redistribution and use in source and binary forms, with or without
+	modification, are permitted provided that the following conditions are met:
+
+	1. Redistributions of source code must retain the above copyright
+	notice, this list of conditions and the following disclaimer.
+
+	2. Redistributions in binary form must reproduce the above copyright
+	notice, this list of conditions and the following disclaimer in the
+	documentation and/or other materials provided with the distribution.
+
+	3. Neither the name of the copyright holder nor the names of its
+	contributors may be used to endorse or promote products derived from
+	this software without specific prior written permission.
+
+	THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+	"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+	LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+	PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+	HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+	SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+	TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+	PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+	LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+	NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+	SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+* GLmol
+ GLmol - Molecular Viewer on WebGL/Javascript (0.47)
+  (C) Copyright 2011-2012, biochem_fan
+      License: dual license of MIT or LGPL3
+
+  Contributors:
+    Robert Hanson for parseXYZ, deferred instantiation
+
+
+
+* Three.js
+     https://github.com/mrdoob/three.js
+
+     Copyright (c) 2010-2012 three.js Authors. All rights reserved.
+
+     Permission is hereby granted, free of charge, to any person obtaining a copy
+     of this software and associated documentation files (the "Software"), to deal
+     in the Software without restriction, including without limitation the rights
+     to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+     copies of the Software, and to permit persons to whom the Software is
+     furnished to do so, subject to the following conditions:
+
+     The above copyright notice and this permission notice shall be included in
+     all copies or substantial portions of the Software.
+
+     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+     IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+     FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+     AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+     LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+     OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+     THE SOFTWARE.
+
+* jQuery
+     http://jquery.org/
+
+     Copyright (c) 2011 John Resig
+
+     Permission is hereby granted, free of charge, to any person obtaining
+     a copy of this software and associated documentation files (the
+     "Software"), to deal in the Software without restriction, including
+     without limitation the rights to use, copy, modify, merge, publish,
+     distribute, sublicense, and/or sell copies of the Software, and to
+     permit persons to whom the Software is furnished to do so, subject to
+     the following conditions:
+
+     The above copyright notice and this permission notice shall be
+     included in all copies or substantial portions of the Software.
+
+     THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+     EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+     MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+     NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+     LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+     OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+     WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+Human Reference Atlas paired organs, Kristen Browne and Heidi Schlehlein, 2024.
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Original Visible Human data provided by the National Library of Medicine.
+3D Reference Organ for Heart, Female v1.3 https://doi.org/10.48539/HBM449.SHRV.225
+3D Reference Organ for Heart, Male v1.3 https://doi.org/10.48539/HBM564.WKNG.249
+3D Reference Organ for Kidney, Female, Left v1.3 https://doi.org/10.48539/HBM449.JPXL.964
+3D Reference Organ for Kidney, Male, Left v1.3 https://doi.org/10.48539/HBM759.JKKF.434
+Adaptations by Anatomia apply node transforms, quantize vertices, convert
+base colors, recalculate normals and compress triangle buffers. Crosswalk
+identifiers group related surfaces. Kidney papillae excluded pending review.
+
+Radiology Lab · ICBM 152 nonlinear 2009a symmetric T1 reference
+Fonov V, Evans AC, Botteron K, Almli CR, McKinstry RC and Collins DL.
+https://nist.mni.mcgill.ca/icbm-152-nonlinear-atlases-2009/
+Template license and metadata
+https://github.com/templateflow/tpl-MNI152NLin2009aSym/tree/a90a819ddd4686d7abfdab4a5f1d7e6fab3ada1b
+Converted skull-stripped 8-bit image distributed by Nilearn, retained byte for byte.
+https://github.com/nilearn/nilearn/blob/5fda1b5e3d90f3171f7f99715c1d669d8178708a/nilearn/datasets/data/mni_icbm152_t1_tal_nlin_sym_09a_converted.nii.gz
+SPDX-License-Identifier: LicenseRef-HPND-MNI
+
+Copyright (C) 1993-2004 Louis Collins, McConnell Brain
+Imaging Centre, Montreal Neurological Institute, McGill University.
+Permission to use, copy, modify, and distribute this software and
+its documentation for any purpose and without fee is hereby granted,
+provided that the above copyright notice appear in all copies.  The
+authors and McGill University make no representations about the
+suitability of this software for any purpose.  It is provided "as
+is" without express or implied warranty.  The authors are not
+responsible for any data loss, equipment damage, property loss, or
+injury to subjects or patients resulting from the use or misuse of
+this software package.
+Copyright (c) The nilearn developers.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+3. Neither the name of the University nor the names of its contributors
+   may be used to endorse or promote products derived from this software
+   without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE REGENTS AND CONTRIBUTORS ``AS IS'' AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED.  IN NO EVENT SHALL THE REGENTS OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGE.

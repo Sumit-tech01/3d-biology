@@ -1,3 +1,5 @@
+import { articleSchema } from './atlas/catalog';
+import { provenance } from './atlas/evidence';
 import React, { useState, useEffect } from 'react';
 import {
   Bookmark,
@@ -188,7 +190,9 @@ function useArticle(part) {
     set(null);
     if (part && part.s !== 11) {
       const s = part.s;
-      articles[s] ??= inflate('a' + s + '.bin').then((r) => r.json());
+      articles[s] ??= inflate('a' + s + '.bin')
+        .then((r) => r.json())
+        .then((a) => articleSchema.parse(a));
       articles[s]
         .then((a) => active && set([part, a[part.id]]))
         .catch(() => {
@@ -399,6 +403,8 @@ export function Out({ href, children }) {
   );
 }
 export function Guide({
+  note,
+  setNote,
   s,
   part,
   close,
@@ -423,6 +429,7 @@ export function Guide({
     setExpanded(false);
     setQ('');
   }, [part, s, tab]);
+  const evidence = provenance(s);
   const available = (groups[s] || []).filter(
     (x) => sex !== 'Female' || shared(x),
   );
@@ -469,7 +476,7 @@ export function Guide({
         )}
       </div>
       <nav className="tabs">
-        {['Overview', 'Structures', 'Sources'].map((t) => (
+        {['Overview', 'Structures', 'Sources', 'Notes'].map((t) => (
           <button
             className={tab === t ? 'active' : ''}
             key={t}
@@ -480,6 +487,23 @@ export function Guide({
         ))}
       </nav>
       <div className="guideBody" key={tab + (part?.key ?? s)}>
+        {tab === 'Notes' && (
+          <>
+            <h3>Personal notes</h3>
+            <p>
+              Saved in this browser for {part?.name || a.name}. Keep personal
+              and patient details out of notes.
+            </p>
+            <textarea
+              className="personal"
+              aria-label="Personal notes"
+              maxLength={3000}
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+            />
+            <small>{note.length} / 3000</small>
+          </>
+        )}
         {tab === 'Overview' &&
           (!part ? (
             <>
@@ -562,7 +586,7 @@ export function Guide({
                   <h3>
                     {part.members
                       ? 'Parts of this model'
-                      : 'Nearby in this model'}
+                      : 'Estimated proximity only'}
                   </h3>
                   <List items={linked.slice(0, 8)} go={go} />
                 </section>
@@ -590,6 +614,16 @@ export function Guide({
         )}
         {tab === 'Sources' && (
           <>
+            <section className="evidence">
+              <h3>{evidence.label}</h3>
+              <span>{part?.review || 'Unreviewed'}</span>
+              <p>
+                {evidence.version} · {evidence.rights}
+              </p>
+              {part && <code>{part.key}</code>}
+              <p>{evidence.limit}</p>
+              <Out href={evidence.url}>Publisher and reference</Out>
+            </section>
             <h3>Reading</h3>
             {article?.[1] && (
               <Out href={article[1]}>Wikipedia · {article[2]}</Out>
@@ -622,7 +656,7 @@ export function Guide({
                   ? 'Original schematic cell. Organelles are enlarged for visibility.'
                   : 'Z-Anatomy and BodyParts3D. Some coverings are hidden for clarity. Select a structure to study it separately.'}{' '}
               {sex === 'Female' && s !== 12 && s !== 11
-                ? 'Shared anatomy uses illustrative proportion adjustments.'
+                ? 'Shared anatomy retains the same base proportions.'
                 : ''}
             </p>
             <button className="back" onClick={credits}>
