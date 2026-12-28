@@ -43,7 +43,7 @@ try {
       });
     }
   };
-  await page.goto(server.resolvedUrls.local[0]);
+  await page.goto(server.resolvedUrls.local[0] + 'explorer');
   await by('Deltoid').waitFor();
   const metrics = () =>
     page.evaluate(() => ({

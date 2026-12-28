@@ -73,7 +73,7 @@ export function software(canvas) {
             .convertLinearToSRGB()
             .toArray()
             .map((c) => 255 * c)
-        : part === state.selected.value
+        : part === state.selected.value || attr.marked?.array[i]
           ? [46, 135, 255]
           : ghost
             ? [138, 170, 196]
@@ -127,7 +127,13 @@ export function software(canvas) {
               r * v[a + 3 + channel] +
               u * v[b + 3 + channel] +
               t * v[c + 3 + channel];
-          pix[k * 4 + 3] = ghost ? 58 : 255 * (state?.alpha.value ?? 1);
+          pix[k * 4 + 3] =
+            (attr.marked?.array[indices[f]] ||
+              attr.part?.array[indices[f]] === state?.selected.value) &&
+            state
+              ? 255
+              : (ghost || state?.fade.value ? 58 : 255) *
+                (state?.alpha.value ?? 1);
         }
     }
   }

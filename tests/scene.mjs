@@ -45,3 +45,18 @@ for (const invalid of [
 ])
   assert.throws(() => resolveScene({ ...scene, ...invalid }, [[]]));
 console.log('Plane math and notebook validation passed');
+const { marks, alphas, ghost, perspective, ...v1 } = initial;
+assert.deepEqual(
+  resolveScene({ ...scene, display: v1 }, [[]]).scene.display,
+  initial,
+);
+for (const delta of [
+  { alphas: { 2: 0 } },
+  { alphas: { 14: 1 } },
+  { marks: ['missing'] },
+  { perspective: 1 },
+]) {
+  assert.throws(() =>
+    resolveScene({ ...scene, display: { ...initial, ...delta } }, [[]]),
+  );
+}

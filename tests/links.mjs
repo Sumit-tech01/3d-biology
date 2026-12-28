@@ -10,7 +10,12 @@ for (const f of readdirSync('dist/assets').filter((f) => f.endsWith('.css'))) {
     /url\(["']?([^"')]+)["']?\)/g,
   )) {
     if (!path.startsWith('data:'))
-      assert.ok(existsSync('dist/assets/' + path), path);
+      assert.ok(
+        existsSync(
+          path.startsWith('/') ? 'dist' + path : 'dist/assets/' + path,
+        ),
+        path,
+      );
   }
 }
 const manifest = JSON.parse(readFileSync('src/atlas/manifest.json'));

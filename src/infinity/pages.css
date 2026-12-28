@@ -1,0 +1,254 @@
+.page .titleRow {
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.page .sheet .titleRow {
+  justify-content: space-between;
+  margin-bottom: 0;
+}
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.studyRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.studyRow span {
+  min-width: 0;
+}
+.studyRow small {
+  display: block;
+}
+.studyRow p {
+  white-space: pre-line;
+}
+.figures {
+  margin: 24px 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #e8f2ff;
+  border: 1px solid #d2e3fa;
+  border-radius: 15px;
+  color: #344d70;
+}
+.figures div {
+  padding: 20px;
+  font-size: 13px;
+  font-weight: 540;
+}
+.figures b {
+  display: block;
+  font-size: 29px;
+  letter-spacing: -1px;
+  color: #144baf;
+  margin-bottom: 5px;
+}
+.tableScroll {
+  overflow: auto;
+}
+.inventory {
+  width: 100%;
+  text-align: right;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.inventory th {
+  text-align: left;
+}
+.inventory td,
+.inventory th {
+  padding: 12px 7px;
+  border-bottom: 1px solid var(--line);
+}
+.inventory thead th {
+  text-align: right;
+  color: #526480;
+  font-weight: 600;
+}
+.inventory thead th:first-child {
+  text-align: left;
+}
+.inventory .organ {
+  height: 26px;
+  width: 26px;
+}
+.inventory meter {
+  margin-right: 12px;
+}
+.inventory meter::-webkit-meter-optimum-value {
+  background: #3974e4;
+}
+.comparison {
+  height: 100%;
+  max-width: none;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+.compareGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  flex: 1;
+  min-height: 420px;
+}
+.comparePane {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  border-radius: 18px;
+  background: radial-gradient(white, #e8f2ff);
+  border: 1px solid #d5e2f4;
+  overflow: hidden;
+}
+.comparePane > div:first-child {
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+}
+.comparePane strong {
+  color: #1655c9;
+}
+.comparePane select {
+  flex: 1;
+}
+.comparePane .textlink {
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+.comparison .titleRow h1 {
+  font-size: 25px;
+  margin: 0 auto 0 0;
+}
+.comparison > p {
+  max-width: none;
+  font-size: 13px;
+  margin: 16px 0;
+}
+.modelView {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+}
+@media (max-width: 740px) {
+  .figures {
+    grid-template-columns: 1fr 1fr;
+  }
+  .compareGrid {
+    grid-template-columns: 1fr;
+    min-height: 650px;
+    grid-template-rows: 1fr 1fr;
+  }
+  .comparison {
+    padding: 12px;
+  }
+  .comparison .titleRow h1 {
+    font-size: 21px;
+  }
+  .comparePane .textlink {
+    padding: 6px;
+  }
+  .comparison button {
+    font-size: 12px;
+  }
+}
+.exam {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 16px;
+  min-height: clamp(430px, 55vh, 740px);
+}
+.exam .modelView {
+  background: radial-gradient(#fff, #e3effe);
+  border: 1px solid #cfdef4;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.exam .sheet {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+}
+.exam small {
+  line-height: 1.6;
+  color: #506581;
+}
+.exam .choice {
+  justify-content: flex-start;
+  text-align: left;
+}
+.exam b {
+  color: var(--blue);
+  margin-right: 5px;
+}
+.page label + .rowActions {
+  margin-top: 20px;
+}
+.page input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+.practice .titleRow {
+  justify-content: space-between;
+}
+@media (max-width: 840px) {
+  .exam {
+    grid-template-columns: 1fr;
+  }
+  .exam .modelView {
+    height: 33dvh;
+    min-height: 240px;
+  }
+  .exam .sheet {
+    padding: 14px;
+    gap: 9px;
+  }
+}
+.simulation output {
+  font-size: 34px;
+  color: #0f4cb8;
+  font-weight: 660;
+}
+.simulation meter {
+  width: 100%;
+  height: 18px;
+}
+.simulation input[type='range'] {
+  padding: 0;
+}
+.simulation .slider {
+  min-height: 45px;
+  margin: 10px 0;
+}
+.simulation {
+  grid-template-columns: 1fr 1fr;
+}
+.page summary {
+  color: #174fb4;
+  cursor: pointer;
+  font-weight: 600;
+}
+@media (max-width: 840px) {
+  .simulation {
+    grid-template-columns: 1fr;
+  }
+  .page .rowActions {
+    gap: 8px;
+  }
+}

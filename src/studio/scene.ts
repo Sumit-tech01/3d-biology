@@ -17,7 +17,14 @@ export const views = [
 ] as const;
 const range = (lo: number, hi: number) => z.number().min(lo).max(hi);
 const key = z.string().min(1).max(1600);
+function systemAlpha() {
+  return z.string().regex(/^(?:[0-9]|1[0-3])$/);
+}
 export const displaySchema = z.object({
+  marks: z.array(key).max(100).default([]),
+  ghost: z.boolean().default(false),
+  perspective: z.boolean().default(false),
+  alphas: z.record(systemAlpha(), range(5, 100)).default({}),
   plane: z.enum(planes),
   angle: range(-180, 180),
   tilt: range(-90, 90),
@@ -30,6 +37,10 @@ export const displaySchema = z.object({
 });
 export type Display = z.infer<typeof displaySchema>;
 export const initial: Display = {
+  marks: [],
+  ghost: false,
+  perspective: false,
+  alphas: {},
   plane: 'Off',
   angle: 45,
   tilt: 20,
@@ -108,7 +119,9 @@ export function resolveScene(data: unknown, groups: RecordRef[][]) {
   if (
     (scene.part && !part) ||
     (scene.only && part?.s !== system) ||
-    scene.display.hidden.some((k) => !entries.has(k))
+    [...scene.display.hidden, ...scene.display.marks].some(
+      (k) => !entries.has(k),
+    )
   )
     throw Error('Unsupported record');
   return { scene, system, layers, part: part ?? null };

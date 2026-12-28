@@ -20,7 +20,7 @@ try {
   page.on('console', (msg) => {
     if (msg.type() === 'error') errors.push(msg.text());
   });
-  await page.goto(server.resolvedUrls.local[0]);
+  await page.goto(server.resolvedUrls.local[0] + 'explorer');
   const button = (name) => page.getByRole('button', { name, exact: true });
   const click = async (name) => button(name).click();
   const snap = async (path) => {

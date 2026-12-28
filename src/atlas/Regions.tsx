@@ -5,12 +5,14 @@ export function Regions({
   groups,
   go,
   female,
+  initialRegion,
 }: {
   groups: RecordRef[][];
   go: (a: RecordRef) => void;
   female: boolean;
+  initialRegion?: string;
 }) {
-  const [selected, pick] = useState(''),
+  const [selected, pick] = useState(initialRegion || ''),
     [q, set] = useState(''),
     [limit, more] = useState(45);
   const byName: Record<string, RecordRef[]> = Object.create(null);

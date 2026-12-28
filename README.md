@@ -1,4 +1,6 @@
-# Anatomia
+# Anatomia 2.0 · Project Infinity
+
+[See the interactive features, routes, before-and-after screenshots and test evidence](docs/INFINITY.md).
 
 An interactive 3D human anatomy atlas built with React, Three.js and Vite. Models and reference excerpts are served locally. YouTube and external readings require an internet connection. The portfolio credit links to [Sumit Jagtap](https://sumitjagtap.dev).
 
@@ -48,7 +50,7 @@ Open the scissors in the dock for six camera presets, resolution, lighting, opac
 - In Labs, choose BioScale to link a human kidney to a separate mouse tissue example and a generic cell diagram. Choose Microscope for the mouse kidney stack and a human cell field. Zoom and drag, or use the arrow keys with the field focused. Adjust optical plane, wavelengths and display gain.
 - In Dental, choose a two-digit FDI number. The existing surface model opens in the 3D workspace. Choose Study guide or Open tooth guide for the corresponding atlas entry.
 
-[Desktop](docs/screenshots/desktop.png) · [Tablet](docs/screenshots/tablet.png) · [Mobile](docs/screenshots/mobile.png) · [Section](docs/screenshots/section.png) · [Microscope](docs/screenshots/microscope.png) · [Dental](docs/screenshots/dental.png)
+[Desktop](docs/infinity/after/desktop.png) · [Tablet](docs/infinity/after/tablet.png) · [Mobile](docs/infinity/after/mobile.png) · [Section](docs/infinity/after/section.png) · [Microscope](docs/infinity/after/microscope.png) · [Dental](docs/infinity/after/dental.png)
 
 See the [audit](docs/REPOSITORY_AUDIT.md), [scientific coverage](docs/ANATOMY_COVERAGE.md), [record inventory](docs/atlas-inventory.csv), [verification](docs/TEST_REPORT.md) and [roadmap](docs/ROADMAP.md).
 

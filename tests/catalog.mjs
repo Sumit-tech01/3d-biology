@@ -40,3 +40,26 @@ for (let s = 0; s < groups.length; s++) {
   );
 }
 console.log('Catalog, source, tooth mapping and bookmark checks passed');
+import { questions } from '../src/infinity/questions.ts';
+import { reviewed, readProfile, session } from '../src/infinity/store.ts';
+const bank = questions(groups);
+assert.equal(new Set(bank.map((x) => x.item.key)).size, 17);
+for (const entry of bank) {
+  assert.match(entry.source, /^https:\/\/openstax\.org\/books\//);
+  assert.ok(bank.filter((q) => q.topic === entry.topic).length >= 4);
+}
+const id = bank[0].item.key,
+  profile = readProfile();
+const attempt = { id, choice: 'Heart', correct: true, at: 0 };
+assert.throws(() => session.parse({ mode: 'Exam' }));
+for (const days of [1, 3, 7, 14, 30, 30]) {
+  Object.assign(profile, reviewed(profile, attempt));
+  assert.equal(profile.queue[id].due, days * 86400000);
+}
+assert.equal(
+  reviewed(profile, { ...attempt, correct: false }).queue[id].due,
+  600000,
+);
+console.log(
+  'Spotter references, legacy defaults and review intervals verified',
+);

@@ -21,6 +21,8 @@ import type { RecordRef } from '../atlas/catalog';
 import './studio.css';
 type Props = {
   display: Display;
+  openNotes?: boolean;
+  isolate: () => void;
   change: (v: Display) => void;
   part: RecordRef | null;
   groups: RecordRef[][];
@@ -213,7 +215,7 @@ export function Studio(props: Props) {
     close,
     hide,
   } = props;
-  const [notes, toggle] = useState(false);
+  const [notes, toggle] = useState(!!props.openNotes);
   const patch = (v: Partial<Display>) => change({ ...d, ...v });
   const hidden = groups.flat().filter((a) => d.hidden.includes(a.key));
   return (
@@ -247,6 +249,14 @@ export function Studio(props: Props) {
         </button>
       </nav>
       <div className="guideBody" hidden={notes}>
+        {part && (
+          <div className="studioPick">
+            <strong>{part.name}</strong>
+            <button className="link" onClick={props.isolate}>
+              {only ? 'Restore context' : 'Isolate selection'}
+            </button>
+          </div>
+        )}
         <h3>Camera presets</h3>
         <div className="angles">
           {views.map((v) => (
@@ -264,7 +274,9 @@ export function Studio(props: Props) {
             }
           >
             {planes.map((v) => (
-              <option key={v}>{v}</option>
+              <option key={v} value={v}>
+                {v === 'Axial' ? 'Axial · Transverse' : v}
+              </option>
             ))}
           </select>
         </label>

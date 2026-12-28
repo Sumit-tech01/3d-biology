@@ -8,7 +8,8 @@ import {
 import { toothCode, type RecordRef } from '../atlas/catalog';
 import { specimens, type Slide } from './specimens';
 import './labs.css';
-type Topic = 'BioScale' | 'Microscope' | 'Dental';
+import { cellText } from '../lessons.js';
+type Topic = 'Cell' | 'BioScale' | 'Microscope' | 'Dental';
 type Props = {
   topic: Topic;
   set: (t: Topic) => void;
@@ -79,6 +80,53 @@ function BioScale({ system, part, view, inspect }: Props) {
       >
         OpenStax · Cellular respiration
         <ArrowUpRight size={15} />
+      </a>
+    </>
+  );
+}
+function Cell({ groups, part, view, guide }: Props) {
+  const entries = new Map<string, RecordRef>();
+  for (const item of groups[11])
+    if (!entries.has(item.name)) entries.set(item.name, item);
+  return (
+    <>
+      <h3>Human cell</h3>
+      <p>
+        This cutaway is an educational schematic. The sizes, colors and counts
+        of organelles are illustrative.
+      </p>
+      {part?.s === 11 && (
+        <div className="tooth">
+          <strong>{part.name}</strong>
+          <p>{cellText[part.name as keyof typeof cellText]}</p>
+          <button className="labLink" onClick={guide}>
+            Read cell guide
+          </button>
+        </div>
+      )}
+      <button className="labLink" onClick={() => view(11)}>
+        Show complete cell
+      </button>
+      <div className="scalePath">
+        {[...entries.values()].map((item, i) => (
+          <button
+            key={item.key}
+            aria-pressed={part?.name === item.name}
+            onClick={() => view(11, item.id)}
+          >
+            <b>{i + 1}</b>
+            <span>{item.name}</span>
+            <ChevronRight size={16} />
+          </button>
+        ))}
+      </div>
+      <a
+        className="labLink"
+        href={text + '3-2-the-cytoplasm-and-cellular-organelles'}
+        target="_blank"
+        rel="noreferrer"
+      >
+        OpenStax · Cellular organelles <ArrowUpRight size={15} />
       </a>
     </>
   );
@@ -182,7 +230,7 @@ export function Labs(props: Props) {
         </div>
       </div>
       <nav className="tabs">
-        {(['BioScale', 'Microscope', 'Dental'] as const).map((t) => (
+        {(['BioScale', 'Microscope', 'Dental', 'Cell'] as const).map((t) => (
           <button
             key={t}
             aria-pressed={t === topic}
@@ -194,7 +242,9 @@ export function Labs(props: Props) {
         ))}
       </nav>
       <div className="guideBody" key={topic}>
-        {topic === 'BioScale' ? (
+        {topic === 'Cell' ? (
+          <Cell {...props} />
+        ) : topic === 'BioScale' ? (
           <BioScale {...props} />
         ) : topic === 'Dental' ? (
           <Dental {...props} />

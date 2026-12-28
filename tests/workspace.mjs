@@ -50,7 +50,7 @@ try {
   await page.route('**/data/index.json', (r) => r.fulfill({ body: '[]' }), {
     times: 1,
   });
-  await page.goto(server.resolvedUrls.local[0]);
+  await page.goto(server.resolvedUrls.local[0] + 'explorer');
   await click('Retry');
   await by('Deltoid').waitFor();
   await a11y();

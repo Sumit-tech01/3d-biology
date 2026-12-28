@@ -1,3 +1,4 @@
+import { release } from './release.mjs';
 // Build a local, single-file edition from the same sources as the hosted application.
 import { build } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -13,11 +14,13 @@ const data = Object.fromEntries(
 const output = process.argv[2] || 'Anatomia-Workspace.html';
 const built = await build({
   configFile: false,
+  define: release(),
   mode: 'standalone',
   base: './',
   plugins: [react()],
   build: {
     write: false,
+    cssCodeSplit: false,
     assetsInlineLimit: 500000,
     copyPublicDir: false,
     rolldownOptions: { output: { codeSplitting: false } },

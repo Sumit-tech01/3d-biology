@@ -40,6 +40,7 @@ try {
   });
   await page.context().setOffline(true);
   const by = (name) => page.getByRole('button', { name, exact: true });
+  await by('Open explorer').click();
   await by('Deltoid').waitFor();
   assert.ok(
     await page.locator('.logo img').evaluate((x) => x.naturalWidth > 0),

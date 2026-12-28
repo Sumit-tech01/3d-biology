@@ -1,12 +1,12 @@
 {
   "name": "3d-biology",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Anatomia — interactive 3D human anatomy atlas",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "npm run check && npm run build && node tests/links.mjs && node tests/browser.mjs && node tests/workspace.mjs && node tests/software.mjs && node tests/labs.mjs",
+    "test": "npm run check && npm run build && node tests/links.mjs && node tests/browser.mjs && node tests/workspace.mjs && node tests/software.mjs && node tests/labs.mjs && node tests/infinity.mjs",
     "check": "tsc --noEmit && node pipeline/manifest.mjs && node pipeline/coverage.mjs && node tests/data.mjs && node tests/catalog.mjs && node tests/scene.mjs && node tests/specimens.mjs",
     "standalone": "node pipeline/standalone.mjs",
     "test:offline": "npm run standalone && node tests/offline.mjs"

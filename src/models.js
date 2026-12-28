@@ -117,6 +117,7 @@ export function assemble(parts, female, only) {
   geo.setAttribute('position', new T.BufferAttribute(xyz, 3));
   geo.setAttribute('pigment', new T.BufferAttribute(tint, 4, true));
   geo.setAttribute('part', new T.BufferAttribute(ids, 1));
+  geo.setAttribute('marked', new T.BufferAttribute(new Uint8Array(count), 1));
   geo.setIndex(new T.BufferAttribute(faces, 1));
   geo.computeVertexNormals();
   geo.computeBoundingBox();
@@ -131,25 +132,26 @@ export function surface(only, context) {
       section: { value: new T.Vector4(0, 0, 0, -1) },
       strength: { value: 1 },
       alpha: { value: 1 },
+      fade: { value: false },
       selected: { value: -1 },
       context: { value: context },
       isolated: { value: !!only },
     },
     vertexShader: `
  attribute vec4 pigment;
- attribute float part;
+ attribute float part;attribute float marked; varying float mark;
  varying vec3 N;
  varying vec3 P;
  varying vec4 col;
  varying float code;
  void main(){
-  N=normalMatrix*normal;P=position;col=pigment;code=part;
+  N=normalMatrix*normal;P=position;col=pigment;code=part;mark=marked;
   gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
  }
  `,
     fragmentShader: `
  varying vec3 N; varying vec3 P; varying vec4 col; varying float code;
- uniform float selected;
+ varying float mark; uniform bool fade; uniform float selected;
  uniform vec4 section;
  uniform float strength;
  uniform float alpha;
@@ -174,8 +176,10 @@ export function surface(only, context) {
   }
   vec3 rgb=base*(.74+.43*light+.045*n.z)+vec3(.19*spec+.08*rim);
   rgb*=vec3(1.-.87*ao,1.-ao,1.-ao);
-  if(abs(code-selected)<.45)rgb=mix(rgb,vec3(.08,.47,1.)*(.75+.35*light),.87);
-  if(context)gl_FragColor=vec4(vec3(.51,.64,.76)*(.87+.18*light),.052);
+  bool isMarked=mark>.5||abs(code-selected)<.45;
+  if(isMarked)rgb=mix(rgb,vec3(.08,.47,1.)*(.75+.35*light),.87);
+  if(isMarked)gl_FragColor=vec4(rgb*strength,1.);
+  else if(context||fade)gl_FragColor=vec4(vec3(.51,.64,.76)*(.87+.18*light),.052*alpha);
   else gl_FragColor=vec4(rgb*strength,alpha);
  }
  `,

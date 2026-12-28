@@ -268,3 +268,11 @@
     display: none;
   }
 }
+.labs .tabs button {
+  font-size: 12px;
+  padding: 9px 3px;
+}
+.labs .tabs {
+  gap: 5px;
+  justify-content: space-between;
+}

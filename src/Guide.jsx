@@ -403,6 +403,8 @@ export function Out({ href, children }) {
   );
 }
 export function Guide({
+  note,
+  setNote,
   s,
   part,
   close,
@@ -474,7 +476,7 @@ export function Guide({
         )}
       </div>
       <nav className="tabs">
-        {['Overview', 'Structures', 'Sources'].map((t) => (
+        {['Overview', 'Structures', 'Sources', 'Notes'].map((t) => (
           <button
             className={tab === t ? 'active' : ''}
             key={t}
@@ -485,6 +487,23 @@ export function Guide({
         ))}
       </nav>
       <div className="guideBody" key={tab + (part?.key ?? s)}>
+        {tab === 'Notes' && (
+          <>
+            <h3>Personal notes</h3>
+            <p>
+              Saved in this browser for {part?.name || a.name}. Keep personal
+              and patient details out of notes.
+            </p>
+            <textarea
+              className="personal"
+              aria-label="Personal notes"
+              maxLength={3000}
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+            />
+            <small>{note.length} / 3000</small>
+          </>
+        )}
         {tab === 'Overview' &&
           (!part ? (
             <>

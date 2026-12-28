@@ -13,7 +13,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto(server.resolvedUrls.local[0]);
+  await page.goto(server.resolvedUrls.local[0] + 'explorer');
   const button = (name) => page.getByRole('button', { name, exact: true });
   await button('Deltoid').waitFor();
   await button('Dissection studio').click();
