@@ -21,14 +21,26 @@ export function loadCatalog() {
     }));
 }
 async function decode(s, low) {
+  if (s >= 14) {
+    const { default: registry } = await import('./labs/reference-index.json');
+    const source = registry.find((x) => x.s === s);
+    if (!source) throw Error('Unknown reference');
+    return unpack(
+      await (await inflate(source.file)).arrayBuffer(),
+      source.parts,
+    );
+  }
   const path = s + (low ? 's' : '');
   const [buf, counts, groups] = await Promise.all([
     inflate(path + '.bin').then((r) => r.arrayBuffer()),
     low ? read(path + '.json').then((r) => r.json()) : null,
     loadCatalog(),
   ]);
+  return unpack(buf, groups[s], counts);
+}
+function unpack(buf, rows, counts) {
   let offset = 0;
-  const result = groups[s]
+  const result = rows
     .filter((item) => !item.members)
     .map((item) => {
       let [n, m] = counts?.[item.i] || [item.n, item.m];

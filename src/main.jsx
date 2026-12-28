@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { actionSchema } from './infinity/commands';
 import { createRoot } from 'react-dom/client';
 import {
   Mars,
@@ -59,6 +60,8 @@ function App({ groups }) {
   const [lw, resizeL] = useState(252),
     [rw, resizeR] = useState(325);
   const [stack, historyStack] = useState({ past: [], future: [] });
+  const [progress, track] = useState({ path: 0, step: 1 });
+  const [molecule, selectMolecule] = useState('4HHB');
   const [comparison, compare] = useState(null);
   const work = ['/explorer', '/dissection', ...Object.keys(labRoutes)].includes(
     path,
@@ -106,7 +109,10 @@ function App({ groups }) {
     if (next === '/labs/cell') loadModel(systems[11]);
     if (next === '/labs/dental' && !part?.id?.includes('incisor'))
       loadModel(groups[1].find((a) => a.id === 'Upper medial incisor.r'));
-    if (next === '/labs/bioscale') loadModel(systems[6]);
+    if (next === '/labs/bioscale' && path !== '/labs/molecular') {
+      track({ path: 0, step: 1 });
+      loadModel(systems[6]);
+    }
     if (labRoutes[next] || next === '/dissection') {
       setRight(true);
       if (small()) setLeft(false);
@@ -432,7 +438,28 @@ function App({ groups }) {
       credits={() => show('Credits')}
     />
   );
+  function run(input) {
+    const action = actionSchema.parse(input);
+    switch (action.type) {
+      case 'show':
+        return go(lookup.get(action.key));
+      case 'pair':
+        to('/compare');
+        compare({ requested: action.keys });
+        return;
+      case 'practice':
+        return to('/assessments');
+      case 'lesson':
+        return show(systems[s]);
+      case 'microscope':
+        to('/labs/histology');
+        inspect(action.slide);
+        return;
+    }
+  }
   const common = {
+    molecule,
+    selectMolecule,
     groups,
     go,
     to,
@@ -469,7 +496,11 @@ function App({ groups }) {
             }}
           />
         ) : path === '/compare' ? (
-          <Compare {...common} scene={comparison} />
+          <Compare
+            key={comparison?.requested?.join('|') || 'comparison'}
+            {...common}
+            scene={comparison}
+          />
         ) : !work ? (
           <Pages {...common} path={path} />
         ) : (
@@ -679,6 +710,12 @@ function App({ groups }) {
                   lab ? (
                     <Labs
                       {...{ groups, system, part, inspect }}
+                      progress={progress}
+                      track={track}
+                      molecular={(id) => {
+                        selectMolecule(id);
+                        to('/labs/molecular');
+                      }}
                       topic={lab}
                       set={openLab}
                       view={study}
@@ -765,6 +802,8 @@ function App({ groups }) {
           <Dialogs
             key={modal.s ?? modal}
             clearSaved={setSaved}
+            run={run}
+            part={work ? part : null}
             {...{ modal, groups, go, saved, show }}
             close={() => show(null)}
           />

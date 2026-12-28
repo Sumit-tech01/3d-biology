@@ -109,6 +109,26 @@ function Coverage({ go, groups, show, to }) {
           </table>
         </div>
       </div>
+      <section className="sheet">
+        <h2>Additional reference sets</h2>
+        <p>
+          The main inventory above excludes four separately positioned Human
+          Reference Atlas v1.3 organs (56 surfaces), three experimental
+          molecular records and an MRI population template. All are separate
+          from the two microscopy specimens.
+        </p>
+        <div className="rowActions">
+          <button className="secondary" onClick={() => to('/labs/references')}>
+            Compare hearts and kidneys
+          </button>
+          <button className="secondary" onClick={() => to('/labs/molecular')}>
+            Open molecular records
+          </button>
+        </div>
+      </section>
+      <button className="textlink" onClick={() => to('/labs/skin')}>
+        Skin, hair and nail coverage <ArrowRight />
+      </button>
       <h2>Coverage limits</h2>
       <p>
         All medical content is unreviewed. Linked text can describe a broader
@@ -116,7 +136,7 @@ function Coverage({ go, groups, show, to }) {
         official curriculum mappings.
       </p>
       <p>
-        Shared anatomy uses the same proportions. Separate female sources cover
+        Shared anatomy uses the same proportions. The reproductive set covers
         the uterus, uterine tubes and ovaries. Missing resources include an
         independent female whole body, pediatric development, full skin and nail
         microanatomy, tooth interiors and matched human renal histology.
@@ -332,8 +352,29 @@ function Workspace({
     </Page>
   );
 }
+const readings = {
+  skin: React.lazy(() =>
+    import('../labs/Study').then((m) => ({ default: m.Skin })),
+  ),
+  pathology: React.lazy(() =>
+    import('../labs/Study').then((m) => ({ default: m.Pathology })),
+  ),
+  embryology: React.lazy(() =>
+    import('../labs/Study').then((m) => ({ default: m.Embryology })),
+  ),
+};
+const Radiology = React.lazy(() => import('../labs/Radiology'));
+const Reference = React.lazy(() => import('../labs/Reference'));
+const Molecular = React.lazy(() => import('../labs/Molecular'));
 export default function Pages(props) {
   const { path, show, to } = props;
+  if (['/labs/skin', '/labs/pathology', '/labs/embryology'].includes(path)) {
+    const Lesson = readings[path.split('/')[2]];
+    return <Lesson {...props} />;
+  }
+  if (path === '/labs/radiology') return <Radiology {...props} />;
+  if (path === '/labs/references') return <Reference {...props} />;
+  if (path === '/labs/molecular') return <Molecular {...props} />;
   if (path === '/university') return <University {...props} />;
   if (path === '/labs/physiology') return <Physiology {...props} />;
   if (path === '/assessments') return <Practice {...props} />;
@@ -381,6 +422,55 @@ export default function Pages(props) {
             </a>
           </section>
         ))}
+        <section className="sheet">
+          <h2>ICBM 152 · T1 MRI population template</h2>
+          <p>
+            Fonov et al. · 2009a · 1 mm resolution. Nilearn distributed this
+            skull-stripped and intensity-scaled file. Anatomia preserves each
+            stored voxel. The MNI permission notice is included with the
+            credits.
+          </p>
+          <a
+            className="textlink"
+            target="_blank"
+            rel="noreferrer"
+            href="https://github.com/nilearn/nilearn/blob/5fda1b5e3d90f3171f7f99715c1d669d8178708a/nilearn/datasets/data/mni_icbm152_t1_tal_nlin_sym_09a_converted.nii.gz"
+          >
+            Source NIfTI file ↗
+          </a>
+        </section>
+        <section className="sheet">
+          <h2>Human Reference Atlas · Paired organs</h2>
+          <b>v1.3 · Kristen Browne and Heidi Schlehlein, 2024 · CC BY 4.0</b>
+          <p>
+            Four independent Visible Human organ references. Project adaptations
+            apply the source transforms, quantize vertices and group surfaces by
+            the published ontology crosswalk. Kidney papillae are withheld
+            pending reconciliation of metadata.
+          </p>
+          <button className="textlink" onClick={() => to('/labs/references')}>
+            Inspect models and DOIs
+          </button>
+        </section>
+        <section className="sheet">
+          <h2>Protein Data Bank · CC0</h2>
+          <p>
+            4HHB human deoxyhemoglobin, 1BNA synthetic DNA and 1EHZ yeast
+            transfer RNA. See Molecular Lab for structure records and primary
+            papers.
+          </p>
+          <button className="textlink" onClick={() => to('/labs/molecular')}>
+            Open 3Dmol.js viewer
+          </button>
+          <a
+            className="textlink"
+            target="_blank"
+            rel="noreferrer"
+            href="https://www.wwpdb.org/about/usage-policies"
+          >
+            wwPDB data usage policy ↗
+          </a>
+        </section>
         <section className="sheet">
           <h2>Microscopy · CC0</h2>
           <p>

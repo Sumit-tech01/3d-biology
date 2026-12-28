@@ -25,3 +25,11 @@ Phase 0 and the first scientific foundation are in place. Later phases remain pa
 ## Project Infinity · Release A
 
 Reworked the app shell, viewer, scenes, controls, route management and study tools. The original anatomy index and mesh order are intact. See [the visual tour](INFINITY.md) for the controls, route list, original and new captures, limitations and measured resource costs. The original suite ran before editing. The extended npm test passed all fifteen local acceptance workflows after fixing stale label callbacks, model resize timing, global search returning from dissection and two accessible names. Browser evidence covers local production builds only. Next integrate traceable PDB records and connected scale lessons. No medical validation or complete anatomical coverage is claimed.
+
+## Project Infinity · additional reference sets and labs
+
+Release A was verified locally and published on the review branch at e1d4ceb. The second milestone adds the HRA v1.3 paired organ viewer, 3Dmol.js with three experimental structures, a fixed-template NIfTI reader, four connected scale lessons, a surface and missing-content inventory for skin appendages, eight cell readings, a developmental timeline and pathology comparisons. The atlas search accepts local schema-validated commands and a small set of context-specific actions. There is no generative AI provider. See [the feature tour](INFINITY.md) and [reproducible source notes](SCIENTIFIC_DATA_SOURCES.md).
+
+Known limits include unreviewed mappings, partial gross anatomy, no matched human renal microscopy, no specialist-cell geometry, limited physiology simulations and no official professional curriculum. The source describes removing renal papillae, yet the GLBs and crosswalk still include them. Reconcile these 20 excluded nodes with the kidney and ureter record owners before expanding the renal reference.
+
+Final local production-bundle run passed npm test, including 62 local file checksums, full canvas interactions, reference and reading labs, route refreshes, targeted accessibility scans and mobile emulation. The separate subpath and timer test passed. See PERFORMANCE_REPORT for the observed startup cost.

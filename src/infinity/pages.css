@@ -252,3 +252,172 @@
     gap: 8px;
   }
 }
+.structureLab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(295px, 32%);
+  gap: 20px;
+  align-items: start;
+}
+.structureLab .sheet {
+  margin: 0;
+}
+.structureField {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.structureField button {
+  font-size: 13px;
+  padding: 0 12px;
+  min-height: 38px;
+}
+.viewportMol {
+  height: clamp(390px, 58vh, 780px);
+  position: relative;
+  background: #eef6ff;
+  border-radius: 17px;
+  border: 1px solid #d5e2f4;
+  overflow: hidden;
+}
+.moleculeMount,
+.coordinateStatus {
+  position: absolute;
+  inset: 0;
+}
+.coordinateStatus {
+  display: grid;
+  place-content: center;
+  background: #eef6ffde;
+  padding: 24px;
+}
+.structureLab a {
+  text-align: left;
+  justify-content: start;
+}
+@media (max-width: 900px) {
+  .structureLab {
+    grid-template-columns: 1fr;
+  }
+  .viewportMol {
+    height: 45vh;
+    min-height: 250px;
+  }
+  .structureLab .sheet {
+    margin-bottom: 12px;
+  }
+}
+.references select {
+  max-width: 230px;
+  font-size: 13px;
+}
+.references .kicker {
+  margin-bottom: 12px;
+}
+.references .comparePane .textlink {
+  font-size: 12px;
+}
+.references .comparePane > div:first-child {
+  justify-content: space-between;
+}
+@media (max-width: 740px) {
+  .references .compareGrid {
+    min-height: 620px;
+  }
+  .references .titleRow {
+    gap: 6px;
+  }
+  .references select {
+    max-width: 100%;
+    min-width: 0;
+    flex: 1 0 38%;
+  }
+  .references h1 {
+    width: 100%;
+  }
+  .references .comparePane .textlink {
+    font-size: 11px;
+  }
+}
+.sliceStage {
+  display: grid;
+  place-items: center;
+  min-height: 300px;
+  background: #0c1421;
+  color: white;
+  padding: 12px;
+  border-radius: 16px;
+}
+.scanSlice {
+  position: relative;
+  line-height: 0;
+  overflow: hidden;
+}
+.scanSlice canvas {
+  width: 100%;
+  height: auto;
+  cursor: crosshair;
+  display: block;
+}
+.scanSlice i,
+.scanSlice b {
+  position: absolute;
+  pointer-events: none;
+}
+.scanSlice i {
+  background: #48f3ef80;
+}
+.scanSlice i:first-of-type {
+  top: 0;
+  width: 1px;
+  bottom: 0;
+}
+.scanSlice i + i {
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+.scanSlice b {
+  font: 550 13px monospace;
+  top: 50%;
+  left: 50%;
+  color: #86f5f1;
+}
+.scanSlice b:nth-of-type(1) {
+  top: 4px;
+}
+.scanSlice b:nth-of-type(2) {
+  top: auto;
+  bottom: 4px;
+}
+.scanSlice b:nth-of-type(3) {
+  left: 4px;
+}
+.scanSlice b:nth-of-type(4) {
+  left: auto;
+  right: 4px;
+}
+.structureLab .slider input[type='range'] {
+  padding: 0;
+}
+.lessonCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.page .lessonCards .sheet {
+  margin: 0;
+}
+.lessonCards .sheet > .rowActions,
+.lessonCards .sheet > a {
+  margin-top: auto;
+}
+.page .sheet > a {
+  text-align: left;
+  justify-content: start;
+}
+@media (max-width: 780px) {
+  .lessonCards {
+    grid-template-columns: 1fr;
+  }
+}

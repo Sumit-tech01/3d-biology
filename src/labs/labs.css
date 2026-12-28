@@ -276,3 +276,36 @@
   gap: 5px;
   justify-content: space-between;
 }
+.pathName {
+  display: block;
+  font-size: 15px;
+  font-weight: 650;
+}
+.pathName select {
+  margin: 9px 0;
+  width: 100%;
+  padding: 9px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #d7e1ef;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13px;
+}
+.pathNote {
+  background: #f0f6ff;
+  border-radius: 10px;
+  padding: 11px;
+  margin: 4px 0 12px;
+}
+.pathNote summary {
+  cursor: pointer;
+  font-weight: 580;
+  color: #124fb9;
+}
+.pathNote .labLink {
+  font-size: 12px;
+}
+.pathNote h3 {
+  margin-top: 4px;
+}

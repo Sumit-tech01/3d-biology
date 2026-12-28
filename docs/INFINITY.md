@@ -40,3 +40,29 @@ The model tests read canvas pixels before and after each operation. They verify 
 ## Boundaries
 
 The inventory keeps original attribution and restrictions, including noncommercial exceptions. Neither all legacy reuse rights nor the medical interpretations have been independently cleared. Shared anatomy has no synthetic female scaling. Independent female assets cover the uterus, tubes and ovaries only. There is no validated surgical simulation, clinical decision support, official degree mapping, diagnostic imaging workstation, generative tutor or complete microanatomy atlas.
+
+## Additional labs in the review build
+
+| Route | Try it | Scope |
+| --- | --- | --- |
+| `/labs/references` | [Hearts](infinity/after/reference-hearts.png) and [left kidneys](infinity/after/reference-kidneys.png) | Four v1.3 Human Reference Atlas examples. Select a mapped surface in one view to isolate the corresponding ontology term in both. Each reference fits independently. |
+| `/labs/molecular` | [Protein ribbons](infinity/after/molecular.png), [calculated surface](infinity/after/molecular-surface.png), [DNA](infinity/after/dna.png), [RNA](infinity/after/rna.png) | Select a chain in an experimental record and rotate with the mouse or keyboard. The 3Dmol.js view requires WebGL 2. |
+| `/labs/bioscale` | [Heart pathway](infinity/after/heart-path.png) | Kidney and transport, heart and contraction, skin and renewal, blood and oxygen. Linked readings explain scale transitions where dedicated human tissue and cell assets are absent. |
+| `/labs/skin` | [Surface catalog](infinity/after/skin.png) | Filter surface landmarks and readings. Existing head hair, eyebrow hair, hand and foot nail plates are grouped geometry. |
+| `/labs/radiology` | [MRI planes](infinity/after/mri.png) | Move a crosshair between axial, coronal and sagittal views of a population-average T1 volume. Adjust display width and level, inspect direction labels and open the unregistered atlas brain separately. |
+| `/labs/embryology` | [Timeline](infinity/after/embryology.png) | Six post-fertilization milestones, cited readings and adult anatomical context. |
+| `/labs/pathology` | [Concept comparisons](infinity/after/pathology.png) | Three self-checks compare function with asthma, atherosclerosis and cirrhosis. No pathological geometry or diagnostic interpretation. |
+
+The coverage page separates the 56 newly adapted HRA surfaces, three molecular structures and one T1 volume from the original anatomy catalog. The cell panel includes readings on eight specialized cells. All use the same clearly labelled generic illustration.
+
+### Local search commands
+
+Press `/` and type “Isolate the left kidney”. Search again for “Show vessels” to compare the left renal artery and vein, or “Show microscopy” for the separate mouse specimen. “Compare heart and brain”, “Start a quiz”, “Explain this organ” and “Open lesson” are also supported. The command parser resolves exact, unambiguous names, restricts actions through Zod and uses explicit mappings for the heart, kidneys and cell. No generated code, external model, conversational AI, subscription or remote storage is involved.
+
+### Verification and next dataset
+
+`node tests/subpath.mjs` additionally builds the app under `/3d-biology/`, preserves the assessment deadline across a refresh, advances the test clock through timeout and reloads the MRI viewer. `node tests/offline.mjs /path/to/Anatomia-2.html` loads one local document, disconnects the network and checks the core viewer, microscope, kidney isolation, 3Dmol.js, MRI, paired organ viewer and About panel. This is a browser test through a local HTTP origin. File URL permissions vary.
+
+Next reconcile the 20 disputed papilla-labelled nodes with the v1.3 kidney and ureter crosswalks. Keep them excluded until the publisher confirms their ownership and anatomical correspondence. Then add licensed human kidney microscopy with documented scale and expert annotations. Separate work remains for fully independent whole bodies, matched cellular assets, dental interiors, CT and X-ray imaging, validated clinical entries, official degree mappings, educator tools and optional AI.
+
+The [final performance sample](PERFORMANCE_REPORT.md) includes the additional laboratories. The final explorer reached its first label in 1,158 ms and the home preview in 1,156 ms. The initial home transfer was 2,209,656 resource bytes. These single observations cannot establish a speed improvement.

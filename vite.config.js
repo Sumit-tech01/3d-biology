@@ -1,10 +1,11 @@
-import { release } from './pipeline/release.mjs';
+import { release, restrictCallbacks } from './pipeline/release.mjs';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: process.env.ATLAS_BASE || '/',
   define: release(),
   plugins: [
+    restrictCallbacks(),
     react(),
     {
       name: 'atlas-security-policy',

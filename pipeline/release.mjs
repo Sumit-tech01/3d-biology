@@ -14,3 +14,18 @@ export function release() {
     __BUILT__: JSON.stringify(new Date().toISOString().slice(0, 10)),
   };
 }
+// 3Dmol accepts callback source strings for HTML auto-init. The app only
+// instantiates the viewer directly and never needs string evaluation.
+export function restrictCallbacks() {
+  return {
+    name: 'anatomia-no-string-callbacks',
+    enforce: 'pre',
+    transform(code, id) {
+      if (!id.endsWith('/3dmol/build/3Dmol.es6-min.js')) return;
+      const disabled = code.replace('eval("("+callback+")")', 'undefined');
+      if (disabled === code || /\beval\(/.test(disabled))
+        throw Error('Review 3Dmol callback handling for this version');
+      return { code: disabled, map: null };
+    },
+  };
+}

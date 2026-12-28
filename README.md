@@ -46,14 +46,17 @@ Open the scissors in the dock for six camera presets, resolution, lighting, opac
 
 ## Learning labs
 
+- Compare independent female and male heart and left kidney references in Biology Labs. Open Molecular Lab for 4HHB, 1BNA or 1EHZ. Use Radiology Lab to inspect the 2009a T1 population template. Each of these datasets loads on demand.
+- In search, try “Isolate the left kidney” followed by “Show vessels”. Use “Compare heart and brain” to open two independently framed models.
+
 - Open Regions to browse a body area. Sources shows the local reference, license limits and review state. View coverage separates assemblies from mesh records.
 - In Labs, choose BioScale to link a human kidney to a separate mouse tissue example and a generic cell diagram. Choose Microscope for the mouse kidney stack and a human cell field. Zoom and drag, or use the arrow keys with the field focused. Adjust optical plane, wavelengths and display gain.
 - In Dental, choose a two-digit FDI number. The existing surface model opens in the 3D workspace. Choose Study guide or Open tooth guide for the corresponding atlas entry.
 
-[Desktop](docs/infinity/after/desktop.png) · [Tablet](docs/infinity/after/tablet.png) · [Mobile](docs/infinity/after/mobile.png) · [Section](docs/infinity/after/section.png) · [Microscope](docs/infinity/after/microscope.png) · [Dental](docs/infinity/after/dental.png)
+[Desktop](docs/infinity/after/explorer.png) · [Tablet](docs/infinity/after/tablet.png) · [Mobile](docs/infinity/after/mobile.png) · [Section](docs/infinity/after/section.png) · [Microscope](docs/infinity/after/microscope.png) · [Dental](docs/infinity/after/dental.png)
 
 See the [audit](docs/REPOSITORY_AUDIT.md), [scientific coverage](docs/ANATOMY_COVERAGE.md), [record inventory](docs/atlas-inventory.csv), [verification](docs/TEST_REPORT.md) and [roadmap](docs/ROADMAP.md).
 
 ## Local preview edition
 
-Run `npm run standalone` to embed all data, viewer code, typography and credits in Anatomia-Workspace.html. Run `npm run test:offline` to rebuild and exercise this edition with no secondary network resources. The HTML is about 80 MiB. Prefer serving the ordinary site for incremental downloads and lower memory use. Storage availability for downloaded files varies by browser. External video, articles and portfolio links still require network access.
+Run `npm run standalone` to embed all data, viewer code, typography and credits in Anatomia-Workspace.html. Run `npm run test:offline` to rebuild and exercise this edition with no secondary network resources. The HTML is about 87 MiB. Prefer serving the ordinary site for incremental downloads and lower memory use. Storage availability for downloaded files varies by browser. External video, articles and portfolio links still require network access.

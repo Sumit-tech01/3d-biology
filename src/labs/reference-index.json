@@ -1,0 +1,800 @@
+[
+  {
+    "s": 14,
+    "name": "heart-female",
+    "doi": "https://doi.org/10.48539/HBM449.SHRV.225",
+    "file": "hra-heart-female.bin",
+    "source": "https://raw.githubusercontent.com/hubmapconsortium/hra-kg/ac5fc7cd74451c24b0cd4117b72ced15d194cb6a/digital-objects/ref-organ/heart-female/v1.3/raw/3d-vh-f-heart.glb",
+    "metadata": "https://raw.githubusercontent.com/hubmapconsortium/hra-kg/7950003fff8a837f252551eb777055cfd8186e6d/digital-objects/ref-organ/heart-female/v1.3/raw/",
+    "sha256": "98f66e46b149bfc3836592d9404c50290e21d302ec55c98813435e2d9847b1d9",
+    "skipped": [],
+    "parts": [
+      {
+        "id": "VH_F_interventricular_septum",
+        "key": "hra:heart-female:v1.3:VH_F_interventricular_septum",
+        "term": "UBERON:0002094",
+        "name": "interventricular septum",
+        "n": 7783,
+        "m": 46698,
+        "i": 0,
+        "s": 14,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_F_left_cardiac_atrium",
+        "key": "hra:heart-female:v1.3:VH_F_left_cardiac_atrium",
+        "term": "UBERON:0002079",
+        "name": "left cardiac atrium",
+        "n": 4729,
+        "m": 27525,
+        "i": 1,
+        "s": 14,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_F_left_ventricle",
+        "key": "hra:heart-female:v1.3:VH_F_left_ventricle",
+        "term": "UBERON:0002084",
+        "name": "heart left ventricle",
+        "n": 4913,
+        "m": 29466,
+        "i": 2,
+        "s": 14,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_F_right_cardiac_atrium",
+        "key": "hra:heart-female:v1.3:VH_F_right_cardiac_atrium",
+        "term": "UBERON:0002078",
+        "name": "right cardiac atrium",
+        "n": 4680,
+        "m": 28104,
+        "i": 3,
+        "s": 14,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_F_right_ventricle",
+        "key": "hra:heart-female:v1.3:VH_F_right_ventricle",
+        "term": "UBERON:0002080",
+        "name": "heart right ventricle",
+        "n": 8653,
+        "m": 51666,
+        "i": 4,
+        "s": 14,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_F_papillary_muscle_of_heart_ant",
+        "key": "hra:heart-female:v1.3:VH_F_papillary_muscle_of_heart_ant",
+        "term": "FMA:7264",
+        "name": "Anterior papillary muscle of left ventricle",
+        "n": 376,
+        "m": 2127,
+        "i": 5,
+        "s": 14,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_F_papillary_muscle_of_heart_antlat",
+        "key": "hra:heart-female:v1.3:VH_F_papillary_muscle_of_heart_antlat",
+        "term": "FMA:7265",
+        "name": "Anterolateral head of lateral papillary muscle of left ventricle",
+        "n": 1504,
+        "m": 9012,
+        "i": 6,
+        "s": 14,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_F_papillary_muscle_of_heart_med",
+        "key": "hra:heart-female:v1.3:VH_F_papillary_muscle_of_heart_med",
+        "term": "FMA:7262",
+        "name": "Septal papillary muscle of right ventricle",
+        "n": 50,
+        "m": 246,
+        "i": 7,
+        "s": 14,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_F_papillary_muscle_of_heart_pos",
+        "key": "hra:heart-female:v1.3:VH_F_papillary_muscle_of_heart_pos",
+        "term": "FMA:7261",
+        "name": "Posterior papillary muscle of right ventricle",
+        "n": 46,
+        "m": 228,
+        "i": 8,
+        "s": 14,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_F_papillary_muscle_of_heart_posmed",
+        "key": "hra:heart-female:v1.3:VH_F_papillary_muscle_of_heart_posmed",
+        "term": "FMA:7267",
+        "name": "Posteromedial head of posterior papillary muscle of left ventricle",
+        "n": 783,
+        "m": 4686,
+        "i": 9,
+        "s": 14,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_F_aortic_valve",
+        "key": "hra:heart-female:v1.3:VH_F_aortic_valve",
+        "term": "UBERON:0002137",
+        "name": "aortic valve",
+        "n": 2110,
+        "m": 12408,
+        "i": 10,
+        "s": 14,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_F_pulmonary_valve",
+        "key": "hra:heart-female:v1.3:VH_F_pulmonary_valve",
+        "term": "UBERON:0002146",
+        "name": "pulmonary valve",
+        "n": 913,
+        "m": 5292,
+        "i": 11,
+        "s": 14,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_F_mitral_valve",
+        "key": "hra:heart-female:v1.3:VH_F_mitral_valve",
+        "term": "UBERON:0002135",
+        "name": "mitral valve",
+        "n": 1030,
+        "m": 5898,
+        "i": 12,
+        "s": 14,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_F_tricuspid_valve",
+        "key": "hra:heart-female:v1.3:VH_F_tricuspid_valve",
+        "term": "UBERON:0002134",
+        "name": "tricuspid valve",
+        "n": 5990,
+        "m": 34386,
+        "i": 13,
+        "s": 14,
+        "palette": [
+          "ca7571"
+        ]
+      }
+    ]
+  },
+  {
+    "s": 15,
+    "name": "heart-male",
+    "doi": "https://doi.org/10.48539/HBM564.WKNG.249",
+    "file": "hra-heart-male.bin",
+    "source": "https://raw.githubusercontent.com/hubmapconsortium/hra-kg/ac5fc7cd74451c24b0cd4117b72ced15d194cb6a/digital-objects/ref-organ/heart-male/v1.3/raw/3d-vh-m-heart.glb",
+    "metadata": "https://raw.githubusercontent.com/hubmapconsortium/hra-kg/7950003fff8a837f252551eb777055cfd8186e6d/digital-objects/ref-organ/heart-male/v1.3/raw/",
+    "sha256": "689df039c8bc264ea06a44cd926762976f0666c0ff2dc532d046409b185e6b0c",
+    "skipped": [],
+    "parts": [
+      {
+        "id": "VH_M_mitral_valve",
+        "key": "hra:heart-male:v1.3:VH_M_mitral_valve",
+        "term": "UBERON:0002135",
+        "name": "mitral valve",
+        "n": 3234,
+        "m": 19404,
+        "i": 0,
+        "s": 15,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_M_tricuspid_valve",
+        "key": "hra:heart-male:v1.3:VH_M_tricuspid_valve",
+        "term": "UBERON:0002134",
+        "name": "tricuspid valve",
+        "n": 6245,
+        "m": 37470,
+        "i": 1,
+        "s": 15,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_M_aortic_valve",
+        "key": "hra:heart-male:v1.3:VH_M_aortic_valve",
+        "term": "UBERON:0002137",
+        "name": "aortic valve",
+        "n": 1372,
+        "m": 8040,
+        "i": 2,
+        "s": 15,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_M_pulmonary_valve",
+        "key": "hra:heart-male:v1.3:VH_M_pulmonary_valve",
+        "term": "UBERON:0002146",
+        "name": "pulmonary valve",
+        "n": 6644,
+        "m": 39864,
+        "i": 3,
+        "s": 15,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_M_papillary_muscle_of_heart_anterior",
+        "key": "hra:heart-male:v1.3:VH_M_papillary_muscle_of_heart_anterior",
+        "term": "FMA:7264",
+        "name": "Anterior papillary muscle of left ventricle",
+        "n": 341,
+        "m": 1914,
+        "i": 4,
+        "s": 15,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_M_papillary_muscle_of_heart_anterolateral",
+        "key": "hra:heart-male:v1.3:VH_M_papillary_muscle_of_heart_anterolateral",
+        "term": "FMA:7265",
+        "name": "Anterolateral head of lateral papillary muscle of left ventricle",
+        "n": 261,
+        "m": 1554,
+        "i": 5,
+        "s": 15,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_M_papillary_muscle_of_heart_medial",
+        "key": "hra:heart-male:v1.3:VH_M_papillary_muscle_of_heart_medial",
+        "term": "FMA:7262",
+        "name": "Septal papillary muscle of right ventricle",
+        "n": 90,
+        "m": 456,
+        "i": 6,
+        "s": 15,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_M_papillary_muscle_of_heart_posterior",
+        "key": "hra:heart-male:v1.3:VH_M_papillary_muscle_of_heart_posterior",
+        "term": "FMA:7261",
+        "name": "Posterior papillary muscle of right ventricle",
+        "n": 77,
+        "m": 393,
+        "i": 7,
+        "s": 15,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_M_papillary_muscle_of_heart_posteromedial",
+        "key": "hra:heart-male:v1.3:VH_M_papillary_muscle_of_heart_posteromedial",
+        "term": "FMA:7267",
+        "name": "Posteromedial head of posterior papillary muscle of left ventricle",
+        "n": 290,
+        "m": 1728,
+        "i": 8,
+        "s": 15,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_M_left_cardiac_atrium",
+        "key": "hra:heart-male:v1.3:VH_M_left_cardiac_atrium",
+        "term": "UBERON:0002079",
+        "name": "left cardiac atrium",
+        "n": 16967,
+        "m": 101838,
+        "i": 9,
+        "s": 15,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_M_right_cardiac_atrium",
+        "key": "hra:heart-male:v1.3:VH_M_right_cardiac_atrium",
+        "term": "UBERON:0002078",
+        "name": "right cardiac atrium",
+        "n": 24068,
+        "m": 144558,
+        "i": 10,
+        "s": 15,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_M_heart_right_ventricle",
+        "key": "hra:heart-male:v1.3:VH_M_heart_right_ventricle",
+        "term": "UBERON:0002080",
+        "name": "heart right ventricle",
+        "n": 13761,
+        "m": 82866,
+        "i": 11,
+        "s": 15,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_M_interventricular_septum",
+        "key": "hra:heart-male:v1.3:VH_M_interventricular_septum",
+        "term": "UBERON:0002094",
+        "name": "interventricular septum",
+        "n": 4039,
+        "m": 24222,
+        "i": 12,
+        "s": 15,
+        "palette": [
+          "ca7571"
+        ]
+      },
+      {
+        "id": "VH_M_heart_left_ventricle",
+        "key": "hra:heart-male:v1.3:VH_M_heart_left_ventricle",
+        "term": "UBERON:0002084",
+        "name": "heart left ventricle",
+        "n": 4677,
+        "m": 28050,
+        "i": 13,
+        "s": 15,
+        "palette": [
+          "ca7571"
+        ]
+      }
+    ]
+  },
+  {
+    "s": 16,
+    "name": "kidney-female-left",
+    "doi": "https://doi.org/10.48539/HBM449.JPXL.964",
+    "file": "hra-kidney-female-left.bin",
+    "source": "https://raw.githubusercontent.com/hubmapconsortium/hra-kg/ac5fc7cd74451c24b0cd4117b72ced15d194cb6a/digital-objects/ref-organ/kidney-female-left/v1.3/raw/3d-vh-f-kidney-l.glb",
+    "metadata": "https://raw.githubusercontent.com/hubmapconsortium/hra-kg/7950003fff8a837f252551eb777055cfd8186e6d/digital-objects/ref-organ/kidney-female-left/v1.3/raw/",
+    "sha256": "58f0227d45b14d7bcfd2ed05a7bcd76000051ea08d52f844feebd70d612f8084",
+    "skipped": [
+      "VH_F_renal_papilla_L_a",
+      "VH_F_renal_papilla_L_b",
+      "VH_F_renal_papilla_L_c",
+      "VH_F_renal_papilla_L_d",
+      "VH_F_renal_papilla_L_e",
+      "VH_F_renal_papilla_L_f",
+      "VH_F_renal_papilla_L_g",
+      "VH_F_renal_papilla_L_h",
+      "VH_F_renal_papilla_L_i",
+      "VH_F_renal_papilla_L_j",
+      "VH_F_renal_papilla_L_k"
+    ],
+    "parts": [
+      {
+        "id": "VH_F_kidney_capsule_L",
+        "key": "hra:kidney-female-left:v1.3:VH_F_kidney_capsule_L",
+        "term": "UBERON:0002015",
+        "name": "kidney capsule",
+        "n": 5427,
+        "m": 32550,
+        "i": 0,
+        "s": 16,
+        "palette": [
+          "9a5b5a"
+        ]
+      },
+      {
+        "id": "VH_F_hilum_of_kidney_L",
+        "key": "hra:kidney-female-left:v1.3:VH_F_hilum_of_kidney_L",
+        "term": "UBERON:0008716",
+        "name": "hilum of kidney",
+        "n": 3081,
+        "m": 17781,
+        "i": 1,
+        "s": 16,
+        "palette": [
+          "9a5b5a"
+        ]
+      },
+      {
+        "id": "VH_F_renal_pyramid_L_a",
+        "key": "hra:kidney-female-left:v1.3:VH_F_renal_pyramid_L_a",
+        "term": "UBERON:0004200",
+        "name": "renal pyramid",
+        "n": 1400,
+        "m": 8346,
+        "i": 2,
+        "s": 16,
+        "palette": [
+          "d8a7a7"
+        ]
+      },
+      {
+        "id": "VH_F_renal_pyramid_L_b",
+        "key": "hra:kidney-female-left:v1.3:VH_F_renal_pyramid_L_b",
+        "term": "UBERON:0004200",
+        "name": "renal pyramid",
+        "n": 512,
+        "m": 3024,
+        "i": 3,
+        "s": 16,
+        "palette": [
+          "d8a7a7"
+        ]
+      },
+      {
+        "id": "VH_F_renal_pyramid_L_c",
+        "key": "hra:kidney-female-left:v1.3:VH_F_renal_pyramid_L_c",
+        "term": "UBERON:0004200",
+        "name": "renal pyramid",
+        "n": 341,
+        "m": 2004,
+        "i": 4,
+        "s": 16,
+        "palette": [
+          "d8a7a7"
+        ]
+      },
+      {
+        "id": "VH_F_renal_pyramid_L_d",
+        "key": "hra:kidney-female-left:v1.3:VH_F_renal_pyramid_L_d",
+        "term": "UBERON:0004200",
+        "name": "renal pyramid",
+        "n": 740,
+        "m": 4386,
+        "i": 5,
+        "s": 16,
+        "palette": [
+          "d8a7a7"
+        ]
+      },
+      {
+        "id": "VH_F_renal_pyramid_L_e",
+        "key": "hra:kidney-female-left:v1.3:VH_F_renal_pyramid_L_e",
+        "term": "UBERON:0004200",
+        "name": "renal pyramid",
+        "n": 676,
+        "m": 4002,
+        "i": 6,
+        "s": 16,
+        "palette": [
+          "d8a7a7"
+        ]
+      },
+      {
+        "id": "VH_F_renal_pyramid_L_f",
+        "key": "hra:kidney-female-left:v1.3:VH_F_renal_pyramid_L_f",
+        "term": "UBERON:0004200",
+        "name": "renal pyramid",
+        "n": 875,
+        "m": 5190,
+        "i": 7,
+        "s": 16,
+        "palette": [
+          "d8a7a7"
+        ]
+      },
+      {
+        "id": "VH_F_renal_pyramid_L_g",
+        "key": "hra:kidney-female-left:v1.3:VH_F_renal_pyramid_L_g",
+        "term": "UBERON:0004200",
+        "name": "renal pyramid",
+        "n": 1372,
+        "m": 8172,
+        "i": 8,
+        "s": 16,
+        "palette": [
+          "d8a7a7"
+        ]
+      },
+      {
+        "id": "VH_F_renal_pyramid_L_h",
+        "key": "hra:kidney-female-left:v1.3:VH_F_renal_pyramid_L_h",
+        "term": "UBERON:0004200",
+        "name": "renal pyramid",
+        "n": 367,
+        "m": 2154,
+        "i": 9,
+        "s": 16,
+        "palette": [
+          "d8a7a7"
+        ]
+      },
+      {
+        "id": "VH_F_renal_pyramid_L_i",
+        "key": "hra:kidney-female-left:v1.3:VH_F_renal_pyramid_L_i",
+        "term": "UBERON:0004200",
+        "name": "renal pyramid",
+        "n": 643,
+        "m": 3798,
+        "i": 10,
+        "s": 16,
+        "palette": [
+          "d8a7a7"
+        ]
+      },
+      {
+        "id": "VH_F_renal_pyramid_L_j",
+        "key": "hra:kidney-female-left:v1.3:VH_F_renal_pyramid_L_j",
+        "term": "UBERON:0004200",
+        "name": "renal pyramid",
+        "n": 656,
+        "m": 3876,
+        "i": 11,
+        "s": 16,
+        "palette": [
+          "d8a7a7"
+        ]
+      },
+      {
+        "id": "VH_F_renal_pyramid_L_k",
+        "key": "hra:kidney-female-left:v1.3:VH_F_renal_pyramid_L_k",
+        "term": "UBERON:0004200",
+        "name": "renal pyramid",
+        "n": 573,
+        "m": 3384,
+        "i": 12,
+        "s": 16,
+        "palette": [
+          "d8a7a7"
+        ]
+      },
+      {
+        "id": "VH_F_renal_column_L",
+        "key": "hra:kidney-female-left:v1.3:VH_F_renal_column_L",
+        "term": "UBERON:0001284",
+        "name": "renal column",
+        "n": 13107,
+        "m": 78345,
+        "i": 13,
+        "s": 16,
+        "palette": [
+          "eed6ce"
+        ]
+      },
+      {
+        "id": "VH_F_outer_cortex_of_kidney_L",
+        "key": "hra:kidney-female-left:v1.3:VH_F_outer_cortex_of_kidney_L",
+        "term": "UBERON:0002189",
+        "name": "outer cortex of kidney",
+        "n": 6896,
+        "m": 41352,
+        "i": 14,
+        "s": 16,
+        "palette": [
+          "eed6ce"
+        ]
+      }
+    ]
+  },
+  {
+    "s": 17,
+    "name": "kidney-male-left",
+    "doi": "https://doi.org/10.48539/HBM759.JKKF.434",
+    "file": "hra-kidney-male-left.bin",
+    "source": "https://raw.githubusercontent.com/hubmapconsortium/hra-kg/ac5fc7cd74451c24b0cd4117b72ced15d194cb6a/digital-objects/ref-organ/kidney-male-left/v1.3/raw/3d-vh-m-kidney-l.glb",
+    "metadata": "https://raw.githubusercontent.com/hubmapconsortium/hra-kg/7950003fff8a837f252551eb777055cfd8186e6d/digital-objects/ref-organ/kidney-male-left/v1.3/raw/",
+    "sha256": "1e9f54281652d0b05c9ae54a06380a41a8d9c62c1036829180750995b1730fac",
+    "skipped": [
+      "VH_M_renal_papilla_L_a",
+      "VH_M_renal_papilla_L_b",
+      "VH_M_renal_papilla_L_c",
+      "VH_M_renal_papilla_L_d",
+      "VH_M_renal_papilla_L_e",
+      "VH_M_renal_papilla_L_f",
+      "VH_M_renal_papilla_L_g",
+      "VH_M_renal_papilla_L_h",
+      "VH_M_renal_papilla_L_i"
+    ],
+    "parts": [
+      {
+        "id": "VH_M_kidney_capsule_L",
+        "key": "hra:kidney-male-left:v1.3:VH_M_kidney_capsule_L",
+        "term": "UBERON:0002015",
+        "name": "kidney capsule",
+        "n": 5626,
+        "m": 33666,
+        "i": 0,
+        "s": 17,
+        "palette": [
+          "9a5b5a"
+        ]
+      },
+      {
+        "id": "VH_M_hilum_of_kidney_L",
+        "key": "hra:kidney-male-left:v1.3:VH_M_hilum_of_kidney_L",
+        "term": "UBERON:0008716",
+        "name": "hilum of kidney",
+        "n": 2311,
+        "m": 13263,
+        "i": 1,
+        "s": 17,
+        "palette": [
+          "9a5b5a"
+        ]
+      },
+      {
+        "id": "VH_M_renal_column_L",
+        "key": "hra:kidney-male-left:v1.3:VH_M_renal_column_L",
+        "term": "UBERON:0001284",
+        "name": "renal column",
+        "n": 13545,
+        "m": 80727,
+        "i": 2,
+        "s": 17,
+        "palette": [
+          "eed6ce"
+        ]
+      },
+      {
+        "id": "VH_M_outer_cortex_of_kidney_L",
+        "key": "hra:kidney-male-left:v1.3:VH_M_outer_cortex_of_kidney_L",
+        "term": "UBERON:0002189",
+        "name": "outer cortex of kidney",
+        "n": 8074,
+        "m": 48264,
+        "i": 3,
+        "s": 17,
+        "palette": [
+          "eed6ce"
+        ]
+      },
+      {
+        "id": "VH_M_renal_pyramid_L_a",
+        "key": "hra:kidney-male-left:v1.3:VH_M_renal_pyramid_L_a",
+        "term": "UBERON:0004200",
+        "name": "renal pyramid",
+        "n": 2340,
+        "m": 13974,
+        "i": 4,
+        "s": 17,
+        "palette": [
+          "d8a7a7"
+        ]
+      },
+      {
+        "id": "VH_M_renal_pyramid_L_b",
+        "key": "hra:kidney-male-left:v1.3:VH_M_renal_pyramid_L_b",
+        "term": "UBERON:0004200",
+        "name": "renal pyramid",
+        "n": 1205,
+        "m": 7170,
+        "i": 5,
+        "s": 17,
+        "palette": [
+          "d8a7a7"
+        ]
+      },
+      {
+        "id": "VH_M_renal_pyramid_L_c",
+        "key": "hra:kidney-male-left:v1.3:VH_M_renal_pyramid_L_c",
+        "term": "UBERON:0004200",
+        "name": "renal pyramid",
+        "n": 706,
+        "m": 4164,
+        "i": 6,
+        "s": 17,
+        "palette": [
+          "d8a7a7"
+        ]
+      },
+      {
+        "id": "VH_M_renal_pyramid_L_d",
+        "key": "hra:kidney-male-left:v1.3:VH_M_renal_pyramid_L_d",
+        "term": "UBERON:0004200",
+        "name": "renal pyramid",
+        "n": 977,
+        "m": 5802,
+        "i": 7,
+        "s": 17,
+        "palette": [
+          "d8a7a7"
+        ]
+      },
+      {
+        "id": "VH_M_renal_pyramid_L_e",
+        "key": "hra:kidney-male-left:v1.3:VH_M_renal_pyramid_L_e",
+        "term": "UBERON:0004200",
+        "name": "renal pyramid",
+        "n": 1586,
+        "m": 9462,
+        "i": 8,
+        "s": 17,
+        "palette": [
+          "d8a7a7"
+        ]
+      },
+      {
+        "id": "VH_M_renal_pyramid_L_f",
+        "key": "hra:kidney-male-left:v1.3:VH_M_renal_pyramid_L_f",
+        "term": "UBERON:0004200",
+        "name": "renal pyramid",
+        "n": 1653,
+        "m": 9870,
+        "i": 9,
+        "s": 17,
+        "palette": [
+          "d8a7a7"
+        ]
+      },
+      {
+        "id": "VH_M_renal_pyramid_L_g",
+        "key": "hra:kidney-male-left:v1.3:VH_M_renal_pyramid_L_g",
+        "term": "UBERON:0004200",
+        "name": "renal pyramid",
+        "n": 1180,
+        "m": 7032,
+        "i": 10,
+        "s": 17,
+        "palette": [
+          "d8a7a7"
+        ]
+      },
+      {
+        "id": "VH_M_renal_pyramid_L_h",
+        "key": "hra:kidney-male-left:v1.3:VH_M_renal_pyramid_L_h",
+        "term": "UBERON:0004200",
+        "name": "renal pyramid",
+        "n": 1163,
+        "m": 6918,
+        "i": 11,
+        "s": 17,
+        "palette": [
+          "d8a7a7"
+        ]
+      },
+      {
+        "id": "VH_M_renal_pyramid_L_i",
+        "key": "hra:kidney-male-left:v1.3:VH_M_renal_pyramid_L_i",
+        "term": "UBERON:0004200",
+        "name": "renal pyramid",
+        "n": 1200,
+        "m": 7146,
+        "i": 12,
+        "s": 17,
+        "palette": [
+          "d8a7a7"
+        ]
+      }
+    ]
+  }
+]

@@ -21,6 +21,7 @@ export default function Practice({ groups, profile, patch, go, to }) {
   const [clock, time] = useState(Date.now),
     [finished, finish] = useState(null);
   const controls = useRef();
+  const [ready, loaded] = useState(null);
   const session = profile.active;
   const matches = bank.filter((q) => topic === 'Mixed' || q.topic === topic);
   const get = (key) => bank.find((q) => q.item.key === key);
@@ -47,6 +48,7 @@ export default function Practice({ groups, profile, patch, go, to }) {
     const ids = mix(pool)
       .slice(0, 5)
       .map((q) => q.item.key);
+    loaded(null);
     flip(false);
     finish(null);
     patch({
@@ -82,6 +84,7 @@ export default function Practice({ groups, profile, patch, go, to }) {
       finish(next);
     }
     patch({ ...progress, active: complete ? null : next });
+    loaded(null);
     flip(false);
   }
   useEffect(() => {
@@ -252,6 +255,7 @@ export default function Practice({ groups, profile, patch, go, to }) {
             key={item.key}
             controls={controls}
             onReady={() => {
+              loaded(item.key);
               if (session.timed && !session.deadline) {
                 const now = Date.now();
                 time(now);
@@ -287,7 +291,11 @@ export default function Practice({ groups, profile, patch, go, to }) {
                 </button>
               </>
             ) : (
-              <button className="action" onClick={() => flip(true)}>
+              <button
+                disabled={ready !== current.item.key}
+                className="action"
+                onClick={() => flip(true)}
+              >
                 Reveal answer
               </button>
             )
@@ -296,6 +304,7 @@ export default function Practice({ groups, profile, patch, go, to }) {
               <h2>Choose one answer</h2>
               {choices.map(({ item }, i) => (
                 <button
+                  disabled={ready !== current.item.key}
                   className="secondary choice"
                   key={item.key}
                   onClick={() => answer(item.key)}

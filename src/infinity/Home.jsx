@@ -33,6 +33,42 @@ export const labList = [
     'Examine two microscopy specimens.',
     Microscope,
   ],
+  [
+    'skin',
+    'Skin, hair and nails',
+    'Inspect external surfaces and study skin layers.',
+    13,
+  ],
+  [
+    'embryology',
+    'Embryology Lab',
+    'Trace development in a reading timeline.',
+    11,
+  ],
+  [
+    'pathology',
+    'Pathology Lab',
+    'Compare three disease mechanisms in short readings.',
+    Activity,
+  ],
+  [
+    'radiology',
+    'Radiology Lab',
+    'Navigate an MRI brain template in three planes.',
+    3,
+  ],
+  [
+    'references',
+    'Reference anatomy',
+    'Compare female and male hearts and left kidneys.',
+    2,
+  ],
+  [
+    'molecular',
+    'Molecular Lab',
+    'Rotate experimental protein, DNA and RNA structures.',
+    Atom,
+  ],
   ['dental', 'Dental Lab', 'Inspect 28 permanent tooth surfaces.', 1],
   [
     'bioscale',
@@ -97,7 +133,15 @@ const regions = [
   'Trunk',
 ];
 const regionIcons = [1, 8, 4, 5, 6, 0, 10, 1, 1, 0, 4];
-const scales = ['Body', 'System', 'Organ', 'Tissue', 'Cell', 'Organelle'];
+const scales = [
+  'Body',
+  'System',
+  'Organ',
+  'Tissue',
+  'Cell',
+  'Organelle',
+  'Molecule',
+];
 export default function Home({ groups, go, to, whole, browse, items, show }) {
   const controls = useRef(),
     [section, setSection] = useState(0),
@@ -119,6 +163,7 @@ export default function Home({ groups, go, to, whole, browse, items, show }) {
         () => to('/labs/histology'),
         () => to('/labs/cell'),
         () => go(groups[11].find((a) => a.id === 'Mitochondrion 1')),
+        () => to('/labs/molecular'),
       ][scales.indexOf(x)]();
   };
   return (
@@ -227,7 +272,7 @@ export default function Home({ groups, go, to, whole, browse, items, show }) {
                 ? x
                 : section === 1
                   ? regionIcons[regions.indexOf(x)]
-                  : [13, 6, 2, 4, 11, 11][scales.indexOf(x)];
+                  : [13, 6, 2, 4, 11, 11, 11][scales.indexOf(x)];
             const count =
               section === 0
                 ? coverage[n].meshes
@@ -242,7 +287,9 @@ export default function Home({ groups, go, to, whole, browse, items, show }) {
             return (
               <button key={x} onClick={() => explore(x)}>
                 <ArrowUpRight size={16} />
-                {section === 2 && x === 'Tissue' ? (
+                {section === 2 && x === 'Molecule' ? (
+                  <Atom />
+                ) : section === 2 && x === 'Tissue' ? (
                   <Microscope />
                 ) : (
                   <Icon s={n} />
@@ -262,6 +309,7 @@ export default function Home({ groups, go, to, whole, browse, items, show }) {
                         'Mouse kidney',
                         'Schematic',
                         'Mitochondrion',
+                        'PDB records',
                       ][scales.indexOf(x)]
                     : count + ' meshes'}
                 </small>

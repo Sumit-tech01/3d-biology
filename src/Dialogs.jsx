@@ -1,3 +1,4 @@
+import { studyAction } from './infinity/commands';
 import { systemKey } from './atlas/catalog';
 import manifest from './atlas/manifest.json';
 import React, { useState, useEffect, useRef } from 'react';
@@ -182,6 +183,8 @@ export default function Dialogs({
   saved,
   show,
   clearSaved,
+  part,
+  run,
 }) {
   const [q, filter] = useState('');
   if (modal.s != null)
@@ -213,6 +216,7 @@ export default function Dialogs({
     );
   const library = modal === 'Library',
     search = library || modal === 'Search';
+  const command = search && q ? studyAction(q, groups, part) : null;
   const items = [...systems, ...groups.flat()].filter((a) => matches(a, q));
   const score = (a) =>
     a.name.toLowerCase() === q.trim().toLowerCase()
@@ -241,12 +245,56 @@ export default function Dialogs({
               value={q}
               onChange={(e) => filter(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === 'Enter' && items.length) go(items[0]);
+                if (e.key === 'Enter') {
+                  if (command) run(command.action);
+                  else if (items.length) go(items[0]);
+                }
               }}
-              placeholder="Search systems, structures and regions"
+              aria-label="Search the atlas or enter a command"
+              placeholder="Search anatomy or type a command"
             />
           </label>
-          {!q && library ? (
+          {command ? (
+            <button className="primary" onClick={() => run(command.action)}>
+              {command.title} <ArrowRight />
+            </button>
+          ) : !q && !library ? (
+            <details className="localCommands">
+              <summary>Study commands · local shortcuts</summary>
+              <p>
+                Use exact names and include a side for paired structures. Select
+                a shortcut to run it.
+              </p>
+              {[
+                'Show the heart',
+                'Isolate the left kidney',
+                'Compare heart and brain',
+                'Start a quiz',
+                ...(part
+                  ? [
+                      'Explain this organ',
+                      'Open lesson',
+                      'Show vessels',
+                      'Show microscopy',
+                    ]
+                  : []),
+              ].map((t) => {
+                const c = studyAction(t, groups, part);
+                return (
+                  c && (
+                    <button
+                      className="textlink"
+                      key={t}
+                      onClick={() => run(c.action)}
+                    >
+                      {t} <ArrowRight size={14} />
+                    </button>
+                  )
+                );
+              })}
+            </details>
+          ) : null}
+          {command ? null : !q && library ? (
             <div className="tiles">
               {systems.map((a) => (
                 <button key={a.s} onClick={() => go(a)}>
@@ -365,9 +413,10 @@ export default function Dialogs({
             curriculum mappings are verified.
           </p>
           <p>
-            Female reproductive organs have separate reference models. Shared
-            anatomy uses one base. No independent pediatric, fetal or whole
-            female reference is included.
+            Female reproductive organs have separate reference models. Reference
+            anatomy also includes paired hearts and left kidneys. Shared anatomy
+            uses one base. No independent pediatric, fetal or whole female
+            reference is included.
           </p>
           <p>
             Labs include 28 tooth surfaces from the skeletal index and two
@@ -404,8 +453,9 @@ export default function Dialogs({
           <p>
             The views share a base atlas. Female mode uses separate Human
             Reference Atlas models for the uterus, uterine tubes and ovaries.
-            Select Reproductive to explore the differences. The atlas does not
-            cover every variation or structure.
+            Separate female and male heart and left kidney references are
+            available in Biology Labs. The atlas does not cover every variation
+            or structure.
           </p>
           <button className="back" onClick={() => show('Credits')}>
             Credits and licenses <ArrowUpRight size={16} />

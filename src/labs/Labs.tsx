@@ -9,9 +9,14 @@ import { toothCode, type RecordRef } from '../atlas/catalog';
 import { specimens, type Slide } from './specimens';
 import './labs.css';
 import { cellText } from '../lessons.js';
+import { pathways, type Progress } from './pathways';
+import type { Molecule } from './molecules';
 type Topic = 'Cell' | 'BioScale' | 'Microscope' | 'Dental';
 type Props = {
   topic: Topic;
+  progress: Progress;
+  track: (p: Progress) => void;
+  molecular: (id: Molecule) => void;
   set: (t: Topic) => void;
   groups: RecordRef[][];
   system: number;
@@ -21,70 +26,84 @@ type Props = {
   guide: () => void;
   close: () => void;
 };
-const steps = [
-  { level: 'Whole body', label: 'Human surface regions', s: 13 },
-  { level: 'System', label: 'Urinary system', s: 6 },
-  { level: 'Organ', label: 'Left kidney', s: 6, id: 'Kidney.l' },
-  { level: 'Comparative tissue', label: 'Mouse kidney slide', slide: 'renal' },
-  { level: 'Cell', label: 'Generic cell cutaway', s: 11 },
-  { level: 'Organelle', label: 'Mitochondrion', s: 11, id: 'Mitochondrion 1' },
-] as const;
 const text = 'https://openstax.org/books/anatomy-and-physiology-2e/pages/';
-function BioScale({ system, part, view, inspect }: Props) {
+function BioScale({ view, inspect, progress, track, molecular }: Props) {
+  const { step, path } = progress;
+  const { title, steps, chapter } = pathways[path];
+  const active = steps[step];
+  function move(index: number, route = path) {
+    const target = pathways[route].steps[index];
+    track({ path: route, step: index });
+    if (target.slide) inspect(target.slide);
+    else if (target.molecule) molecular(target.molecule);
+    else if (target.s !== undefined) view(target.s, target.id);
+  }
   return (
     <>
-      <h3>From body to organelle</h3>
-      <p>
-        Explore the urinary system. The tissue step switches species. The cell
-        diagram is a separate teaching model.
-      </p>
-      <div className="scalePath">
-        {steps.map((step, i) => {
-          const slide = 'slide' in step,
-            id = 'id' in step ? step.id : undefined;
-          return (
-            <button
-              aria-pressed={!slide && system === step.s && part?.id === id}
-              key={step.label}
-              onClick={() => (slide ? inspect(step.slide) : view(step.s, id))}
-            >
-              <b>{i + 1}</b>
-              <span>
-                <small>{step.level}</small>
-                {step.label}
-              </span>
-              {slide ? <SlideIcon size={16} /> : <ChevronRight size={16} />}
-            </button>
-          );
-        })}
+      <label className="pathName">
+        BioScale Navigator
+        <select
+          value={path}
+          aria-label="Biological pathway"
+          onChange={(e) => move(1, +e.target.value)}
+        >
+          {pathways.map((route, i) => (
+            <option value={i} key={route.title}>
+              {route.title}
+            </option>
+          ))}
+        </select>
+      </label>
+      <div className="pathNote" aria-live="polite">
+        <small>
+          {title} › {active.level}
+        </small>
+        <h3>{active.label}</h3>
+        <p>{active.description}</p>
+        {active.s === undefined && (
+          <small>The 3D view retains the previous model.</small>
+        )}
+        <a
+          className="labLink"
+          href={text + chapter}
+          target="_blank"
+          rel="noreferrer"
+        >
+          OpenStax · {title} <ArrowUpRight size={14} />
+        </a>
       </div>
-      <h3>Why mitochondria?</h3>
+      <div className="scalePath">
+        {steps.map((x, i) => (
+          <button
+            key={x.label}
+            aria-pressed={i === step}
+            onClick={() => move(i)}
+          >
+            <b>{i + 1}</b>
+            <span>
+              <small>{x.level}</small>
+              {x.label}
+            </span>
+            {x.slide ? <SlideIcon size={15} /> : <ChevronRight size={15} />}
+          </button>
+        ))}
+      </div>
       <p>
-        Renal tubule cells use ATP to pump sodium across the cell membrane.
-        Mitochondria supply much of this ATP through oxidative phosphorylation.
+        Views use separate sources. Tissue and cell readings have no matching
+        microscopic model unless explicitly identified.
       </p>
-      <a
-        className="labLink"
-        href={text + '25-6-tubular-reabsorption'}
-        target="_blank"
-        rel="noreferrer"
-      >
-        OpenStax · Tubular reabsorption
-        <ArrowUpRight size={15} />
-      </a>
       <a
         className="labLink"
         href={text + '24-2-carbohydrate-metabolism'}
         target="_blank"
         rel="noreferrer"
       >
-        OpenStax · Cellular respiration
-        <ArrowUpRight size={15} />
+        OpenStax · Cellular respiration <ArrowUpRight size={14} />
       </a>
     </>
   );
 }
-function Cell({ groups, part, view, guide }: Props) {
+function Cell({ groups, part, view, guide, molecular }: Props) {
   const entries = new Map<string, RecordRef>();
   for (const item of groups[11])
     if (!entries.has(item.name)) entries.set(item.name, item);
@@ -104,6 +123,67 @@ function Cell({ groups, part, view, guide }: Props) {
           </button>
         </div>
       )}
+      <details className="pathNote">
+        <summary>Compare specialized cells</summary>
+        <p>Reading only. The cutaway stays generic.</p>
+        {[
+          [
+            'Neuron',
+            'Dendrites receive many inputs. An axon transmits signals toward other cells.',
+            '12-2-nervous-tissue',
+          ],
+          [
+            'Erythrocyte',
+            'A mature human red cell lacks a nucleus and transports oxygen using hemoglobin.',
+            '18-3-erythrocytes',
+          ],
+          [
+            'Neutrophil',
+            'A mobile white blood cell with a multilobed nucleus can engulf foreign particles.',
+            '18-4-leukocytes-and-platelets',
+          ],
+          [
+            'Cardiomyocyte',
+            'Branched contractile cells communicate through intercalated discs.',
+            '19-2-cardiac-muscle-and-electrical-activity',
+          ],
+          [
+            'Keratinocyte',
+            'These epithelial cells form much of the protective epidermis.',
+            '5-1-layers-of-the-skin',
+          ],
+          [
+            'Hepatocyte',
+            'These liver cells process nutrients and produce bile.',
+            '23-6-accessory-organs-in-digestion-the-liver-pancreas-and-gallbladder',
+          ],
+          [
+            'Stem cell',
+            'Self-renewal maintains a stem cell pool while descendants can differentiate.',
+            '3-6-cellular-differentiation',
+          ],
+          [
+            'Sperm cell',
+            'A flagellum provides propulsion and the head contains a haploid nucleus.',
+            '27-1-anatomy-and-physiology-of-the-male-reproductive-system',
+          ],
+        ].map(([title, copy, source]) => (
+          <section key={title}>
+            <a
+              className="labLink"
+              href={text + source}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {title} <ArrowUpRight size={13} />
+            </a>
+            <p>{copy}</p>
+          </section>
+        ))}
+        <button className="labLink" onClick={() => molecular('4HHB')}>
+          View hemoglobin in 3D
+        </button>
+      </details>
       <button className="labLink" onClick={() => view(11)}>
         Show complete cell
       </button>

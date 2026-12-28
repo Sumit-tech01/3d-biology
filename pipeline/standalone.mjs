@@ -1,4 +1,4 @@
-import { release } from './release.mjs';
+import { release, restrictCallbacks } from './release.mjs';
 // Build a local, single-file edition from the same sources as the hosted application.
 import { build } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -17,7 +17,7 @@ const built = await build({
   define: release(),
   mode: 'standalone',
   base: './',
-  plugins: [react()],
+  plugins: [restrictCallbacks(), react()],
   build: {
     write: false,
     cssCodeSplit: false,

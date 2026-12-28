@@ -886,3 +886,18 @@
     padding: 15px;
   }
 }
+.localCommands {
+  background: #f2f7ff;
+  padding: 9px 12px;
+  border-radius: 10px;
+  margin: 10px 0;
+  font-size: 13px;
+}
+.localCommands summary {
+  cursor: pointer;
+  color: #164999;
+  font-weight: 580;
+}
+.localCommands .textlink {
+  margin: 5px 12px 0 0;
+}

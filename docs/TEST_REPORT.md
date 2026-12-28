@@ -26,3 +26,9 @@ Local links and 54 dataset files passed checks. External source URL forms and vi
 Direct file navigation was blocked by managed Chromium. The standalone test streamed only the HTML from localhost, disabled networking following the document load and asserted zero secondary HTTP requests. The atlas, microscope and isolated kidney worked. Local file storage and launching the HTML directly on other browsers remain unverified.
 
 Captured [desktop](screenshots/desktop.png), [tablet](screenshots/tablet.png), [mobile](screenshots/mobile.png), [section](screenshots/section.png), [scale path](screenshots/bioscale.png), [microscope](screenshots/microscope.png), [mobile slide](screenshots/mobile-slide.png) and [dental](screenshots/dental.png). Reproduce with CAPTURES="$PWD/docs/screenshots" npm test.
+
+## Project Infinity
+
+The extended checks are described in [INFINITY.md](INFINITY.md). The first milestone passed the local suite before the added datasets. The subsequent local checks caught and corrected an assessment loading guard that could disable distractors. The spotter test now requires four enabled choices on every loaded question. The separate static-prefix test builds outside the checkout, checks timer restoration and expiry, and refreshes an MRI deep link.
+
+Use `npm test` for the main workflow and `node tests/subpath.mjs` for the static-prefix check. Set `CAPTURES` to a new directory for screenshots. The before bundle had neither a separate homepage nor a comparison view. Existing screenshot fixtures are historical examples. Medical accuracy, video playback, production routing, sign-in restrictions on Vercel previews and real-device performance require separate verification.

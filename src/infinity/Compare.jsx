@@ -40,10 +40,12 @@ export default function Compare({
   const a = useRef(),
     b = useRef();
   const [sync, toggle] = useState(true),
-    [pair, set] = useState([
-      scene ? 'current' : 'Heart',
-      scene?.part?.endsWith(':Heart') ? 'Left lung' : 'Heart',
-    ]);
+    [pair, set] = useState(
+      scene?.requested ?? [
+        scene ? 'current' : 'Heart',
+        scene?.part?.endsWith(':Heart') ? 'Left lung' : 'Heart',
+      ],
+    );
   const views = useMemo(() => {
     const results = new Map();
     function add(id, s, title) {
@@ -63,10 +65,10 @@ export default function Compare({
         });
       } catch {}
     }
-    add('current', scene, 'Current · ' + scene?.title);
+    if (!scene?.requested) add('current', scene, 'Current · ' + scene?.title);
     readNotebook().forEach((s, i) => add('saved' + i, s, 'Saved · ' + s.title));
-    for (const id of options) {
-      const x = groups.flat().find((a) => a.id === id);
+    for (const id of [...(scene?.requested || []), ...options]) {
+      const x = lookup.get(id) ?? groups.flat().find((a) => a.id === id);
       if (x)
         results.set(id, {
           title: [x.side, x.name].filter(Boolean).join(' '),
@@ -88,7 +90,7 @@ export default function Compare({
         layers: [],
       });
     return results;
-  }, [groups, scene]);
+  }, [groups, scene, lookup]);
   return (
     <div className="page comparison">
       <div className="titleRow">
@@ -97,6 +99,9 @@ export default function Compare({
           Explorer
         </button>
         <h1>Compare anatomy</h1>
+        <button className="secondary" onClick={() => to('/labs/references')}>
+          Female and male references
+        </button>
         <button
           className="secondary"
           onClick={() => {

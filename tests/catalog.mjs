@@ -63,3 +63,21 @@ assert.equal(
 console.log(
   'Spotter references, legacy defaults and review intervals verified',
 );
+import { studyAction, actionSchema } from '../src/infinity/commands.ts';
+const kidney = groups[6].find((x) => x.id === 'Kidney.l');
+assert.equal(
+  studyAction('Isolate the left kidney.', groups, null).action.key,
+  kidney.key,
+);
+assert.equal(studyAction('show vessels', groups, kidney).action.type, 'pair');
+assert.equal(
+  studyAction('Show microscopy', groups, kidney).action.slide,
+  'renal',
+);
+assert.equal(
+  studyAction('Compare heart and brain', groups, null).action.type,
+  'pair',
+);
+assert.equal(studyAction('show kidney', groups, null), null);
+assert.equal(studyAction('arbitrary code', groups, null), null);
+assert.throws(() => actionSchema.parse({ type: 'javascript' }));

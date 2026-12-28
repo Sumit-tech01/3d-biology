@@ -351,7 +351,7 @@ function engine(el, props) {
     el.dataset.renderer = context ? 'webgl' : 'software';
     const guideBones = !p.only && layers.length === 1 && [7, 8].includes(s);
     if (guideBones) layers.push(1);
-    const anchorMap = landmarks[s];
+    const anchorMap = landmarks[s] ?? [];
     const low = !p.only;
     try {
       const data = await Promise.all(

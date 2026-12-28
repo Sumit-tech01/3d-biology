@@ -1,3 +1,4 @@
+import { verifyReferences } from './references.mjs';
 import { AxeBuilder } from '@axe-core/playwright';
 import { chromium } from 'playwright';
 import { preview } from 'vite';
@@ -96,7 +97,11 @@ try {
       .reduce((n, f) => n + f.transferSize, 0),
     slides: performance
       .getEntriesByType('resource')
-      .filter((r) => /renal-|division.bin|\.pdb/.test(r.name)).length,
+      .filter((r) =>
+        /renal-|division.bin|4HHB|1BNA|1EHZ|hra-|icbm152|Molecular-/.test(
+          r.name,
+        ),
+      ).length,
   }));
   console.log('Home first label', metrics);
   assert.equal(metrics.slides, 0);
@@ -198,6 +203,7 @@ try {
     await p.getByText('Spotter · ' + (i + 1) + ' of 5').waitFor();
     await frame();
     assert.equal(await p.locator('.viewer .tag').count(), 0);
+    assert.equal(await p.locator('.choice:enabled').count(), 4);
     if (!i) {
       await shot('assessment');
       await audit();
@@ -248,6 +254,9 @@ try {
     'labs/bioscale',
     'labs/histology',
     'labs/dental',
+    'labs/skin',
+    'labs/embryology',
+    'labs/pathology',
     'labs/physiology',
     'university',
     'assessments',
@@ -275,6 +284,7 @@ try {
       await frame();
     console.log('Direct reload', slug);
   }
+  await verifyReferences({ p, frame, click, audit, shot, base });
   await p.setViewportSize({ width: 820, height: 1024 });
   await p.goto(base);
   await frame();
